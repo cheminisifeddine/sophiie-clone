@@ -1208,6 +1208,901 @@ a{
         }
 
     }
+
+/* -------------------------------------------------------------
+   OpenAI Elite Simple Minimalist Design Overrides
+   ------------------------------------------------------------- */
+
+/* Variables / Design System */
+:root {
+    --whitecolor: #ffffff !important;
+    --system-ui: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif !important;
+    --bodycolor: #a1a1aa !important; /* Muted modern gray */
+    --secondarycolor: #ffffff !important; /* Crisp white button */
+    --headingcolor: #ffffff !important; /* Crisp white title */
+    --themecolor: #10a37f !important; /* OpenAI clean green accent */
+    --geistfont: "Geist", "Inter", sans-serif !important;
+    --blackcolor: #000000 !important;
+    --interfamily: "Inter", sans-serif !important;
+
+    /* OpenAI UI Core Theme */
+    --bg-main: #000000 !important;
+    --bg-surface: #0a0a0a !important;
+    --bg-surface-elevated: #161616 !important;
+    --border-color: rgba(255, 255, 255, 0.08) !important;
+    --border-color-hover: rgba(255, 255, 255, 0.15) !important;
+    --text-primary: #ffffff !important;
+    --text-secondary: #c2c2c2 !important;
+    --text-muted: #8e8e93 !important;
+    --accent-color: #10a37f !important; /* OpenAI green */
+    --accent-green-glow: rgba(16, 163, 127, 0.15) !important;
+}
+
+/* Global Reset overrides */
+body {
+    background-color: var(--bg-main) !important;
+    color: var(--bodycolor) !important;
+    font-family: var(--system-ui) !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+}
+
+/* Text overrides */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.025em !important;
+}
+
+p {
+    color: var(--text-secondary) !important;
+    line-height: 1.6 !important;
+}
+
+a {
+    color: #ffffff !important;
+    transition: opacity 0.2s ease !important;
+}
+a:hover {
+    opacity: 0.8 !important;
+    color: #ffffff !important;
+}
+
+/* 1. Header & Navigation */
+header.main-hdr-outer {
+    background-color: rgba(0, 0, 0, 0.75) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+}
+
+.main-head {
+    background-color: transparent !important;
+}
+
+.brand-image, .ftr-brand-img {
+    filter: brightness(0) invert(1) !important;
+}
+
+.nav-list-link {
+    color: var(--text-muted) !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0px !important;
+    transition: color 0.2s ease !important;
+}
+
+.nav-list-link:hover, .nav-list-link._w--current, .nav-list-link.w--current {
+    color: var(--text-primary) !important;
+}
+
+/* Dropdowns & Mega Menu */
+.dclick-icon {
+    filter: brightness(0) invert(1) !important;
+}
+
+.mega-menu-main-wpr {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.8) !important;
+}
+
+.mega-menu-link {
+    background-color: transparent !important;
+    transition: background-color 0.2s ease !important;
+}
+
+.mega-menu-link:hover {
+    background-color: var(--bg-surface-elevated) !important;
+}
+
+.mega-menu-title {
+    color: var(--text-primary) !important;
+    font-weight: 500 !important;
+}
+
+.mega-menu-para {
+    color: var(--text-muted) !important;
+}
+
+.mega-menu-icon-wpr {
+    background: var(--bg-surface-elevated) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.mega-menu-icon {
+    filter: brightness(0) invert(1) !important;
+}
+
+/* Header Buttons & Login */
+.hdr-login {
+    color: var(--text-primary) !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+    padding: 8px 14px !important;
+    transition: all 0.2s ease !important;
+}
+
+.hdr-login:hover {
+    background: var(--bg-surface-elevated) !important;
+    border-color: var(--border-color-hover) !important;
+}
+
+/* Buttons System - OpenAI Pill/Small Rounded Style */
+.cmn-btn {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #ffffff !important;
+    border-radius: 9999px !important; /* Pill style */
+    padding: 10px 22px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.01em !important;
+    text-transform: none !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: none !important;
+}
+
+.cmn-btn:hover {
+    background-color: #e5e5e5 !important;
+    color: #000000 !important;
+    border-color: #e5e5e5 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(255,255,255,0.1) !important;
+}
+
+.cmn-btn.border, .cmn-btn.bnr-btn.border, .cmn-btn.seamless-hd-btn.border {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.cmn-btn.border:hover, .cmn-btn.bnr-btn.border:hover, .cmn-btn.seamless-hd-btn.border:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+}
+
+.cmn-btn.hdr {
+    padding: 8px 16px !important;
+    font-size: 13.5px !important;
+    border-radius: 9999px !important;
+}
+
+.cmn-btn-after {
+    display: none !important; /* Remove legacy transition elements */
+}
+
+/* 2. Hero Section */
+.banner-sec {
+    background-image: none !important;
+    background-color: var(--bg-main) !important;
+    padding-top: 180px !important;
+    padding-bottom: 80px !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.hm-bnr-tag {
+    background-color: var(--bg-surface) !important;
+    color: var(--accent-color) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 20px !important;
+    padding: 6px 14px 6px 28px !important; /* space for green dot */
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    display: inline-block !important;
+    margin-bottom: 28px !important;
+    position: relative !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5) !important;
+}
+
+.hm-bnr-tag:after {
+    background-color: var(--accent-color) !important; /* OpenAI green dot */
+    left: 12px !important;
+    width: 6px !important;
+    height: 6px !important;
+}
+
+.bnr-new-h1 {
+    font-size: 64px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.035em !important;
+    line-height: 1.1 !important;
+    color: #ffffff !important;
+    margin-bottom: 24px !important;
+}
+
+.bnr-h1-just-txt, .bnr-not-txt, .h1-bnr-dark-txt {
+    background: none !important;
+    -webkit-text-fill-color: #ffffff !important;
+    color: #ffffff !important;
+    animation: none !important;
+}
+
+.bnr-para {
+    color: var(--text-secondary) !important;
+    font-size: 18px !important;
+    line-height: 1.6 !important;
+    max-width: 620px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-bottom: 32px !important;
+}
+
+.banner-start-list-item {
+    color: var(--text-muted) !important;
+}
+
+.banner-start-item-txt {
+    color: var(--text-muted) !important;
+    font-size: 13.5px !important;
+}
+
+.banner-lwr {
+    background: transparent !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 16px !important;
+    padding: 0 !important;
+    margin-top: 64px !important;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.8) !important;
+    overflow: hidden !important;
+}
+
+.banner-img-wpr {
+    border-radius: 16px !important;
+    background-color: var(--bg-surface) !important;
+}
+
+.banner-img {
+    opacity: 0.95 !important;
+    transition: opacity 0.3s ease !important;
+}
+
+/* Audio pulse container in hero */
+.banner-lwr-vdo-wpr {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    width: 72px !important;
+    height: 72px !important;
+}
+
+.banner-lwr-vdo-wpr:after {
+    box-shadow: 0px 0px 30px 10px rgba(16, 163, 127, 0.2) !important;
+    background: rgba(16, 163, 127, 0.4) !important;
+}
+
+/* 3. Receive a Call Section */
+.receive-ph-sec {
+    background-color: var(--bg-main) !important;
+    padding-top: 100px !important;
+    padding-bottom: 100px !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.receive-ph-outer {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 16px !important;
+    padding: 48px !important;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6) !important;
+}
+
+.receive-ph-box-outer {
+    background: transparent !important;
+    border: none !important;
+    animation: none !important;
+    padding: 0 !important;
+}
+
+.h2-title {
+    font-size: 38px !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.025em !important;
+}
+
+.h2-title.received {
+    color: #ffffff !important;
+    padding-left: 0 !important;
+}
+
+.h2-title.received span {
+    background: none !important;
+    -webkit-text-fill-color: var(--accent-color) !important;
+    color: var(--accent-color) !important;
+    animation: none !important;
+}
+
+.receive-ph-frm-input {
+    background-color: var(--bg-surface-elevated) !important;
+    border: 1px solid var(--border-color) !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    height: 46px !important;
+    padding: 10px 16px !important;
+    transition: all 0.2s ease !important;
+}
+
+.receive-ph-frm-input:focus {
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 0 2px var(--accent-green-glow) !important;
+    outline: none !important;
+}
+
+.receive-ph-frm-label {
+    color: var(--text-secondary) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    margin-bottom: 8px !important;
+}
+
+.receive-ph-frm-sub-btn {
+    border-radius: 8px !important;
+    height: 48px !important;
+    font-size: 15px !important;
+}
+
+.receive-ph-bg-wpr, .receive-ph-bg-img {
+    display: none !important; /* Hide old light background */
+}
+
+/* 4. What Sophiie Can Do (Tabs Section) */
+.what-dose-sec {
+    background-color: var(--bg-main) !important;
+    padding-top: 100px !important;
+    padding-bottom: 100px !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.what-dose-para {
+    color: var(--text-muted) !important;
+    font-size: 16px !important;
+}
+
+.what-dose-tab-btn-list {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 14px !important;
+    padding: 6px !important;
+}
+
+.what-dose-tab-btn-txt {
+    color: var(--text-muted) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    border-radius: 8px !important;
+    padding: 12px 20px !important;
+    transition: all 0.2s ease !important;
+}
+
+.what-dose-tab-btn-item.active .what-dose-tab-btn-txt {
+    color: #ffffff !important;
+    background-color: var(--bg-surface-elevated) !important;
+}
+
+.tab-highlighted-btn {
+    display: none !important; /* Remove old Webflow background indicator */
+}
+
+.each-tab-child-box {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 14px !important;
+    padding: 28px !important;
+    transition: border-color 0.2s ease !important;
+}
+
+.each-tab-child-box:hover {
+    border-color: var(--border-color-hover) !important;
+}
+
+.each-tab-child-bc-icon {
+    background: var(--bg-surface-elevated) !important;
+    border: 1px solid var(--border-color) !important;
+    box-shadow: none !important;
+}
+
+.each-tab-child-bc-icon-img {
+    filter: brightness(0) invert(1) !important; /* Make icons white */
+}
+
+.each-tab-child-title {
+    color: #ffffff !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+}
+
+.each-tab-child-para {
+    color: var(--text-muted) !important;
+    font-size: 14px !important;
+}
+
+.each-tab-rgt-img-wpr {
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    background-color: var(--bg-surface) !important;
+}
+
+/* 5. Milestones Section */
+.milestone-sec {
+    background-color: var(--bg-surface) !important;
+    padding-top: 100px !important;
+    padding-bottom: 100px !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.milestone-bg {
+    display: none !important; /* Hide old graphic background */
+}
+
+.milestone-box {
+    background-color: var(--bg-main) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 14px !important;
+    padding: 40px 24px !important;
+}
+
+.milestone-nmbr {
+    color: #ffffff !important;
+    font-size: 54px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.03em !important;
+}
+
+.milestone-title {
+    color: #ffffff !important;
+    font-size: 18px !important;
+    margin-top: 8px !important;
+}
+
+.milestone-para {
+    color: var(--text-muted) !important;
+    font-size: 14.5px !important;
+}
+
+/* 6. Seamless Automation Section */
+.seamless-sec {
+    background-color: var(--bg-main) !important;
+    padding-top: 100px !important;
+    padding-bottom: 100px !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.seamless-hd-rgt-p {
+    color: var(--text-muted) !important;
+}
+
+.seamless-bx {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+}
+
+.seamless-bg-wpr {
+    border-bottom: 1px solid var(--border-color) !important;
+    background-color: var(--bg-surface-elevated) !important;
+}
+
+.seamless-bx-title {
+    color: #ffffff !important;
+}
+
+.seamless-bx-para {
+    color: var(--text-muted) !important;
+}
+
+/* 7. Industry Solutions */
+.hm-industry-sec {
+    background-color: var(--bg-main) !important;
+    padding-top: 100px !important;
+    padding-bottom: 100px !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.hm-industry-sldr-card {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+}
+
+.hm-industry-sldr-card:after {
+    background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.85) 100%) !important;
+}
+
+.hm-industry-sldr-title {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+.hm-industry-sldr-para {
+    color: var(--text-secondary) !important;
+}
+
+.hm-industry-sldr-txt-inr-bg {
+    background: rgba(10, 10, 10, 0.8) !important;
+    backdrop-filter: blur(12px) !important;
+    border-top: 1px solid var(--border-color) !important;
+}
+
+.hm-industry-after {
+    display: none !important;
+}
+
+.listen-sldr-btn {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.listen-sldr-btn:hover {
+    background-color: var(--bg-surface-elevated) !important;
+}
+
+.listen-sldr-btn-arr {
+    filter: brightness(0) invert(1) !important;
+}
+
+/* 8. Live Audio Player Section */
+.listen-sec {
+    background-color: var(--bg-surface) !important;
+    padding-top: 100px !important;
+    padding-bottom: 100px !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.listen-sldr-card {
+    background-color: var(--bg-main) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 14px !important;
+    padding: 24px !important;
+}
+
+.listen-sldr-cd-title {
+    color: #ffffff !important;
+}
+
+.listen-sldr-cd-para {
+    color: var(--text-muted) !important;
+}
+
+.listen-audio-bx {
+    background-color: #ffffff !important;
+    border-radius: 50% !important;
+    width: 44px !important;
+    height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.listen-audio-bx img {
+    filter: invert(1) !important; /* Black play icon */
+}
+
+.waveSVG rect {
+    fill: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* 9. Testimonials & Trust Sections */
+.testimonial-sec {
+    background-color: var(--bg-main) !important;
+    padding-top: 100px !important;
+    padding-bottom: 100px !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.testimonial-sldr-card {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 14px !important;
+    padding: 40px !important;
+}
+
+.testimonial-sldr-para {
+    color: #ffffff !important;
+    font-size: 18px !important;
+    line-height: 1.6 !important;
+}
+
+.testimonial-sldr-client-name {
+    color: #ffffff !important;
+}
+
+.testimonial-sldr-client-deg {
+    color: var(--text-muted) !important;
+}
+
+.testimonial-img-wpr {
+    border: 1px solid var(--border-color) !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+}
+
+/* Build Trust Section */
+.trust-sec {
+    background-color: var(--bg-main) !important;
+    padding-top: 100px !important;
+    padding-bottom: 100px !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.trust-bg-img {
+    display: none !important; /* Hide old light trust bg */
+}
+
+.trust-inr {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 16px !important;
+    padding: 48px !important;
+}
+
+.trust-inr:after {
+    display: none !important;
+}
+
+.trust-lft-title {
+    color: #ffffff !important;
+}
+
+.trust-lft-para {
+    color: var(--text-muted) !important;
+}
+
+.trust-rgt-img-wpr {
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    background-color: var(--bg-surface-elevated) !important;
+}
+
+/* 10. News & FAQ Section */
+.news-sec {
+    background-color: var(--bg-main) !important;
+    padding-top: 100px !important;
+    padding-bottom: 100px !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.news-lft-title {
+    color: #ffffff !important;
+}
+
+.news-lft-para {
+    color: var(--text-muted) !important;
+}
+
+.news-card {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+}
+
+.news-txt-wpr {
+    padding: 24px !important;
+}
+
+.news-bx-title {
+    color: #ffffff !important;
+}
+
+.news-card-para {
+    color: var(--text-muted) !important;
+}
+
+.category-tag {
+    background-color: var(--bg-surface-elevated) !important;
+    color: var(--accent-color) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 4px !important;
+    font-size: 11px !important;
+    padding: 4px 8px !important;
+}
+
+.news-title-arr {
+    filter: brightness(0) invert(1) !important;
+}
+
+/* FAQ Section */
+.faq-sec {
+    background-color: var(--bg-surface) !important;
+    padding-top: 100px !important;
+    padding-bottom: 100px !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.faq-lft-wpr h2 {
+    color: #ffffff !important;
+}
+
+.faq-lft-wpr p {
+    color: var(--text-muted) !important;
+}
+
+.faq-accordian-head {
+    border-bottom: 1px solid var(--border-color) !important;
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+}
+
+.faq-title {
+    color: #ffffff !important;
+    font-size: 17px !important;
+    font-weight: 500 !important;
+}
+
+.faq-arr-plus, .faq-arr-minus {
+    filter: brightness(0) invert(1) !important;
+}
+
+.faq-accordian-rich p {
+    color: var(--text-muted) !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    padding-bottom: 20px !important;
+}
+
+.faq-accordian-item:not(.active):hover {
+    background-color: transparent !important;
+}
+
+.faq-accordian-item.active {
+    background-color: transparent !important;
+}
+
+/* 11. Footer */
+footer.main-footer {
+    background-color: #000000 !important;
+    border-top: 1px solid var(--border-color) !important;
+    padding-top: 80px !important;
+    padding-bottom: 40px !important;
+}
+
+.ftr-para {
+    color: var(--text-muted) !important;
+}
+
+.ftr-title {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    margin-bottom: 20px !important;
+}
+
+.ftr-nav-link {
+    color: var(--text-muted) !important;
+    font-size: 13.5px !important;
+    transition: color 0.2s ease !important;
+}
+
+.ftr-nav-link:hover {
+    color: #ffffff !important;
+}
+
+.loc-ftr-flag-name {
+    color: var(--text-muted) !important;
+}
+
+.ftr-social-icon {
+    filter: brightness(0) invert(0.6) !important;
+    transition: filter 0.2s ease !important;
+}
+
+.ftr-social-link:hover .ftr-social-icon {
+    filter: brightness(0) invert(1) !important;
+}
+
+.footer-lower {
+    border-top: 1px solid var(--border-color) !important;
+    margin-top: 60px !important;
+    padding-top: 30px !important;
+}
+
+.ftr-copy-txt {
+    color: var(--text-muted) !important;
+    font-size: 13px !important;
+}
+
+.ftr-privacy-link {
+    color: var(--text-muted) !important;
+    font-size: 13px !important;
+}
+
+.ftr-privacy-link:hover {
+    color: #ffffff !important;
+}
+
+/* Connect Tools Sync Cards */
+.connent-rgt-sm-bx-outer {
+    background-color: rgba(10, 10, 10, 0.4) !important;
+    backdrop-filter: blur(12px) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 16px !important;
+}
+
+.connect-main-image {
+    opacity: 0.85 !important;
+}
+
+/* Ready to transform banner bottom */
+.ready-to-sec {
+    background-color: var(--bg-main) !important;
+    padding-top: 100px !important;
+    padding-bottom: 100px !important;
+}
+
+.ready-to-outer {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 16px !important;
+    padding: 48px !important;
+}
+
+.ready-to-bg-img {
+    display: none !important;
+}
+
+.ready-to-lft-title {
+    color: #ffffff !important;
+}
+
+.ready-to-lft-para {
+    color: var(--text-muted) !important;
+}
+
+.ready-to-rgt-img-wpr {
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    background-color: var(--bg-surface-elevated) !important;
+}
+
+/* Tool icon boxes modern borders */
+.connect-tool-list-item-box {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 10px !important;
+}
+
+.connect-tool-list-item-box-img {
+    filter: grayscale(1) brightness(1.5) !important; /* Make tool icons uniform and sleek */
+}
 </style>
 
 
@@ -1720,7 +2615,7 @@ a{
 <meta name="robots" content="index, follow" />
 <meta name="robots" content="max-image-preview:standard"><script src="js/webflow-core.js" type="text/javascript"></script></head><body><header class="main-hdr-outer"><div data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease" role="banner" class="main-head w-nav"><div class="container"><div class="main-head-innr"><a href="/" aria-current="page" class="brand w-nav-brand w--current"><img src="img/68d29b2f6718f18df776c86a_brand.svg" loading="eager" width="120" height="40" alt="Brand Logo" class="brand-image"/></a><nav role="navigation" class="nav-list-outter w-nav-menu"><ul role="list" class="nav-list"><li class="nav-list-item"><a href="/about-us" class="nav-list-link w-inline-block"><div>About</div></a></li><li class="nav-list-item nav-child"><div class="nav-child-outer"><div class="nav-list-link"><div>Features<br/></div></div><div class="dclick"><img src="img/68d29b2fae0533a8d10a79b0_dropdwn-arr.svg" loading="lazy" width="12" height="8" alt="arrow" class="dclick-icon"/></div></div><div class="mega-menu-main-wpr"><div class="mega-menu-outer"><div class="mega-menu-top-part"><div class="mega-menu-lst-outer w-dyn-list"><div role="list" class="mega-menu-lst w-dyn-items"><div role="listitem" class="mega-menu-lst-item product w-dyn-item"><a href="/services/ai-phone-answering" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68e75996a61d1ace81e5069e_s-ap.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">AI Phone Answering</div><div class="mega-menu-para">Answers calls instantly, books appointments, and handles enquiries 24/7.</div></div></a></div><div role="listitem" class="mega-menu-lst-item product w-dyn-item"><a href="/services/ai-email-responder" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ee1f71e9e6a4e9a2593da5_s-ae.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">AI Email Responder</div><div class="mega-menu-para">Answers calls instantly, books appointments, and handles enquiries 24/7.</div></div></a></div><div role="listitem" class="mega-menu-lst-item product w-dyn-item"><a href="/services/ai-text-messaging" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ee2741e1b6067f452ff8ca_s-at.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">AI Text Messaging</div><div class="mega-menu-para">Sends texts, follow-ups, and reminders to customers.</div></div></a></div><div role="listitem" class="mega-menu-lst-item product w-dyn-item"><a href="/services/smart-scheduling" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ee2c652825b6d5b8b1ed3c_s-ss.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Smart Scheduling</div><div class="mega-menu-para">Optimises job scheduling, reduces conflicts, and improves efficiency.</div></div></a></div><div role="listitem" class="mega-menu-lst-item product w-dyn-item"><a href="/services/ai-chatbot" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ee311e24f9c580cff5afbd_s-ac.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">AI Chatbot</div><div class="mega-menu-para">Engages website visitors, answers FAQs, and captures leads.</div></div></a></div><div role="listitem" class="mega-menu-lst-item product w-dyn-item"><a href="/services/customer-crm" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ee37b05d6d7391b0740b0a_s-cu.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Customer CRM</div><div class="mega-menu-para">Stores customer details, tracks interactions, and manages communications.</div></div></a></div><div role="listitem" class="mega-menu-lst-item product w-dyn-item"><a href="/services/jobs-manager" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ee3c28e0d4958507e8c5bc_s-jm.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Jobs Manager</div><div class="mega-menu-para">Creates, assigns, and tracks jobs with updates.</div></div></a></div><div role="listitem" class="mega-menu-lst-item product w-dyn-item"><a href="/services/train-sophiie" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ee4075c9daa8157f8e2487_s-tr.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Train Sophiie</div><div class="mega-menu-para">Customises Sophiie&#x27;s responses to suit your business.</div></div></a></div><div role="listitem" class="mega-menu-lst-item product w-dyn-item"><a href="/services/invoicing" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ee44596fa457fc11e431ac_file.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Invoicing</div><div class="mega-menu-para">Easily create, send, and track invoices to get paid faster.</div></div></a></div><div role="listitem" class="mega-menu-lst-item product w-dyn-item"><a href="/services/quoting" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/69b41d9aeb6a14b01bf5dfda_68f1ddcca5b19828283bbffb_message-check-circle.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Quoting </div><div class="mega-menu-para">Captures job enquiries, books appointments, and manages scheduling.</div></div></a></div></div></div></div></div></div></li><li class="nav-list-item nav-child"><div class="nav-child-outer"><div class="nav-list-link"><div>Industries</div></div><div class="dclick"><img src="img/68d29b2fae0533a8d10a79b0_dropdwn-arr.svg" loading="eager" width="12" height="8" alt="arrow" class="dclick-icon"/></div></div><div class="mega-menu-main-wpr"><div class="mega-menu-outer"><div class="mega-menu-top-part"><div class="mega-menu-lst-outer w-dyn-list"><div role="list" class="mega-menu-lst w-dyn-items"><div role="listitem" class="mega-menu-lst-item w-dyn-item"><a href="/trade/electricians" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/692ebfadd1093ab75a5f1b69_flash.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Electricians</div><div class="mega-menu-para">Manages incoming calls, job enquiries, and scheduling for electrical work.</div></div></a></div><div role="listitem" class="mega-menu-lst-item w-dyn-item"><a href="/trade/plumber" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/692ebfe182bc10b883dc1989_oui_app-pipeline.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Plumbers</div><div class="mega-menu-para">Handles emergency calls, books services, and keeps job details organised.</div></div></a></div><div role="listitem" class="mega-menu-lst-item w-dyn-item"><a href="/trade/air-conditioning-hvac" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/692ebfcde2eb29b91f622192_thermometer-cold.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">HVAC</div><div class="mega-menu-para">Handles heating and cooling enquiries, books services, and reduces no-shows.</div></div></a></div></div></div><div class="mn-link-wrp"><a href="/industries" class="mn-link w-inline-block"><div class="mn-link-text">View All Industries</div><div class="mn-link-icon w-embed"><svg width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M0.351562 3.8501H7.35156M7.35156 3.8501L3.85156 0.350098M7.35156 3.8501L3.85156 7.3501" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
-</svg></div></a></div><div class="mega-menu-lst-outer hide"><ul role="list" class="mega-menu-lst"><li class="mega-menu-lst-item"><a href="#" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ecf86721338d6eb2cf6ee6_i-tr.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Trades</div><div class="mega-menu-para">Captures job enquiries, books appointments, and manages scheduling.</div></div></a></li><li class="mega-menu-lst-item"><a href="#" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ecf86721338d6eb2cf6ee6_i-tr.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Trades</div><div class="mega-menu-para">Captures job enquiries, books appointments, and manages scheduling.</div></div></a></li><li class="mega-menu-lst-item"><a href="#" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ecf86721338d6eb2cf6ee6_i-tr.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Trades</div><div class="mega-menu-para">Captures job enquiries, books appointments, and manages scheduling.</div></div></a></li><li class="mega-menu-lst-item"><a href="#" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ecf86721338d6eb2cf6ee6_i-tr.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Trades</div><div class="mega-menu-para">Captures job enquiries, books appointments, and manages scheduling.</div></div></a></li><li class="mega-menu-lst-item"><a href="#" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ecf86721338d6eb2cf6ee6_i-tr.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Trades</div><div class="mega-menu-para">Captures job enquiries, books appointments, and manages scheduling.</div></div></a></li><li class="mega-menu-lst-item"><a href="#" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ecf86721338d6eb2cf6ee6_i-tr.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Trades</div><div class="mega-menu-para">Captures job enquiries, books appointments, and manages scheduling.</div></div></a></li><li class="mega-menu-lst-item"><a href="#" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ecf86721338d6eb2cf6ee6_i-tr.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Trades</div><div class="mega-menu-para">Captures job enquiries, books appointments, and manages scheduling.</div></div></a></li><li class="mega-menu-lst-item"><a href="#" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ecf86721338d6eb2cf6ee6_i-tr.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Trades</div><div class="mega-menu-para">Captures job enquiries, books appointments, and manages scheduling.</div></div></a></li><li class="mega-menu-lst-item"><a href="#" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ecf86721338d6eb2cf6ee6_i-tr.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Trades</div><div class="mega-menu-para">Captures job enquiries, books appointments, and manages scheduling.</div></div></a></li></ul></div></div></div></div></li><li class="nav-list-item"><a href="/news" class="nav-list-link w-inline-block"><div>News<br/></div></a></li><li class="nav-list-item"><a href="/contact-us" class="nav-list-link w-inline-block"><div>Contact Us<br/></div></a></li></ul><div class="nav-list-bottom-info"><ul role="list" class="hdr-rgt-list"><li class="hdr-rgt-list-item login"><a href="https://app.sophiie.ai/auth/sign-in?_gl=1*1t2z8lp*_gcl_au*NzMwODQ1MjI2LjE3NTg2OTEyOTU." class="hdr-login">Log In</a></li><li class="hdr-rgt-list-item"><a href="https://app.sophiie.ai/onboarding?_gl=1*1y5jotd*_gcl_au*NzMwODQ1MjI2LjE3NTg2OTEyOTU." class="cmn-btn hdr w-inline-block"><div class="cmn-btn-txt">Get Started</div><img src="img/68e36184d23e7c312bafffea_arrow-right.svg" loading="eager" width="20" height="20" alt="button arrow" class="cmn-btn-arr hdr"/><div class="cmn-btn-after"></div></a></li></ul></div></nav><div class="hdr-rgt"><ul role="list" class="hdr-rgt-list"><li class="hdr-rgt-list-item login"><a href="https://app.sophiie.ai/auth/sign-in?_gl=1*1t2z8lp*_gcl_au*NzMwODQ1MjI2LjE3NTg2OTEyOTU." class="hdr-login">Log In</a></li><li class="hdr-rgt-list-item"><a href="https://app.sophiie.ai/onboarding?_gl=1*1y5jotd*_gcl_au*NzMwODQ1MjI2LjE3NTg2OTEyOTU." class="cmn-btn hdr w-inline-block"><div class="cmn-btn-txt">Get Started</div><img src="img/68e36184d23e7c312bafffea_arrow-right.svg" loading="eager" width="20" height="20" alt="button arrow" class="cmn-btn-arr hdr"/><div class="cmn-btn-after"></div></a></li></ul></div><div class="hamberger-outer hambger w-nav-button"><div class="hamberger-line"></div><div class="hamberger-line"></div><div class="hamberger-line last"></div></div></div></div></div></header><div class="banner-sec"><div class="banner--inr"><div class="container"><div class="banner-txt-outer"><div class="banner-upper"><div class="hm-bnr-tag">The AI Office Manager for Trades &amp; Services</div><h1 class="bnr-new-h1"><span class="bnr-not-txt">Not</span> <span class="bnr-h1-just-txt">Just an AI Receptionist </span><br/><span class="h1-bnr-dark-txt">Your Entire Front Office!</span></h1><p class="bnr-para">Sophiie answers calls, books jobs, send quotes &amp; invoices, smart schedules, dispatches your team, manages jobs and follows up with customers.</p><div class="banner-start-wpr"><ul role="list" class="new-bnr-btn-list"><li class="new-bnr-btn-list-item"><a href="https://app.sophiie.ai/onboarding?_gl=1*1y5jotd*_gcl_au*NzMwODQ1MjI2LjE3NTg2OTEyOTU." class="cmn-btn bnr-btn border nw-bnt-btn w-inline-block"><div class="cmn-btn-txt">Get Started</div></a></li><li class="new-bnr-btn-list-item"><a href="/free-demo-alt" class="cmn-btn bnr-btn w-inline-block"><div class="cmn-btn-txt">Chat to Sophiie</div></a></li></ul><ul role="list" class="banner-start-list"><li class="banner-start-list-item first"><div class="banner-start-item-txt">No credit card needed</div></li><li class="banner-start-list-item"><div class="banner-start-item-txt">307k+ calls answered</div></li></ul></div></div><div class="banner-lwr"><div class="banner-img-outer"></div><div class="banner-img-wpr"><img class="banner-img" src="img/68d2a88c6dcf5db3f99ca173_banner-img.webp" width="1440" height="1080" alt="banner image" decoding="async" loading="eager" fetchpriority="high"/></div><div class="adio-outer"><a href="#" class="banner-lwr-vdo-wpr w-inline-block"><img src="img/68d2ad06b6c673495eac368e_video-icon.svg" loading="lazy" width="28" height="34" alt="video icon" class="banner-lwr-vdo-icon"/><div class="audio-play-svg w-embed"><svg width="182" height="182" viewBox="0 0 182 182" fill="none" xmlns="http://www.w3.org/2000/svg">
+</svg></div></a></div><div class="mega-menu-lst-outer hide"><ul role="list" class="mega-menu-lst"><li class="mega-menu-lst-item"><a href="#" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ecf86721338d6eb2cf6ee6_i-tr.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Trades</div><div class="mega-menu-para">Captures job enquiries, books appointments, and manages scheduling.</div></div></a></li><li class="mega-menu-lst-item"><a href="#" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ecf86721338d6eb2cf6ee6_i-tr.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Trades</div><div class="mega-menu-para">Captures job enquiries, books appointments, and manages scheduling.</div></div></a></li><li class="mega-menu-lst-item"><a href="#" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ecf86721338d6eb2cf6ee6_i-tr.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Trades</div><div class="mega-menu-para">Captures job enquiries, books appointments, and manages scheduling.</div></div></a></li><li class="mega-menu-lst-item"><a href="#" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ecf86721338d6eb2cf6ee6_i-tr.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Trades</div><div class="mega-menu-para">Captures job enquiries, books appointments, and manages scheduling.</div></div></a></li><li class="mega-menu-lst-item"><a href="#" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ecf86721338d6eb2cf6ee6_i-tr.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Trades</div><div class="mega-menu-para">Captures job enquiries, books appointments, and manages scheduling.</div></div></a></li><li class="mega-menu-lst-item"><a href="#" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ecf86721338d6eb2cf6ee6_i-tr.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Trades</div><div class="mega-menu-para">Captures job enquiries, books appointments, and manages scheduling.</div></div></a></li><li class="mega-menu-lst-item"><a href="#" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ecf86721338d6eb2cf6ee6_i-tr.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Trades</div><div class="mega-menu-para">Captures job enquiries, books appointments, and manages scheduling.</div></div></a></li><li class="mega-menu-lst-item"><a href="#" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ecf86721338d6eb2cf6ee6_i-tr.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Trades</div><div class="mega-menu-para">Captures job enquiries, books appointments, and manages scheduling.</div></div></a></li><li class="mega-menu-lst-item"><a href="#" class="mega-menu-link w-inline-block"><div class="mega-menu-icon-wpr"><img src="img/68ecf86721338d6eb2cf6ee6_i-tr.svg" loading="lazy" alt="" class="mega-menu-icon"/></div><div class="mega-menu-txt-wpr"><div class="mega-menu-title">Trades</div><div class="mega-menu-para">Captures job enquiries, books appointments, and manages scheduling.</div></div></a></li></ul></div></div></div></div></li><li class="nav-list-item"><a href="/news" class="nav-list-link w-inline-block"><div>News<br/></div></a></li><li class="nav-list-item"><a href="/contact-us" class="nav-list-link w-inline-block"><div>Contact Us<br/></div></a></li></ul><div class="nav-list-bottom-info"><ul role="list" class="hdr-rgt-list"><li class="hdr-rgt-list-item login"><a href="https://app.sophiie.ai/auth/sign-in?_gl=1*1t2z8lp*_gcl_au*NzMwODQ1MjI2LjE3NTg2OTEyOTU." class="hdr-login">Log In</a></li><li class="hdr-rgt-list-item"><a href="https://app.sophiie.ai/onboarding?_gl=1*1y5jotd*_gcl_au*NzMwODQ1MjI2LjE3NTg2OTEyOTU." class="cmn-btn hdr w-inline-block"><div class="cmn-btn-txt">Get Started</div><img src="img/68e36184d23e7c312bafffea_arrow-right.svg" loading="eager" width="20" height="20" alt="button arrow" class="cmn-btn-arr hdr"/><div class="cmn-btn-after"></div></a></li></ul></div></nav><div class="hdr-rgt"><ul role="list" class="hdr-rgt-list"><li class="hdr-rgt-list-item login"><a href="https://app.sophiie.ai/auth/sign-in?_gl=1*1t2z8lp*_gcl_au*NzMwODQ1MjI2LjE3NTg2OTEyOTU." class="hdr-login">Log In</a></li><li class="hdr-rgt-list-item"><a href="https://app.sophiie.ai/onboarding?_gl=1*1y5jotd*_gcl_au*NzMwODQ1MjI2LjE3NTg2OTEyOTU." class="cmn-btn hdr w-inline-block"><div class="cmn-btn-txt">Get Started</div><img src="img/68e36184d23e7c312bafffea_arrow-right.svg" loading="eager" width="20" height="20" alt="button arrow" class="cmn-btn-arr hdr"/><div class="cmn-btn-after"></div></a></li></ul></div><div class="hamberger-outer hambger w-nav-button"><div class="hamberger-line"></div><div class="hamberger-line"></div><div class="hamberger-line last"></div></div></div></div></div></header><div class="banner-sec"><div class="banner--inr"><div class="container"><div class="banner-txt-outer"><div class="banner-upper"><div class="hm-bnr-tag">The AI Office Manager for Trades &amp; Services</div><h1 class="bnr-new-h1"><span class="bnr-not-txt">Not</span> <span class="bnr-h1-just-txt">Just an AI Receptionist </span><br/><span class="h1-bnr-dark-txt">Your Entire Front Office!</span></h1><p class="bnr-para">Sophiie answers calls, books jobs, send quotes &amp; invoices, smart schedules, dispatches your team, manages jobs and follows up with customers.</p><div class="banner-start-wpr"><ul role="list" class="new-bnr-btn-list"><li class="new-bnr-btn-list-item"><a href="https://app.sophiie.ai/onboarding?_gl=1*1y5jotd*_gcl_au*NzMwODQ1MjI2LjE3NTg2OTEyOTU." class="cmn-btn bnr-btn border nw-bnt-btn w-inline-block"><div class="cmn-btn-txt">Get Started</div></a></li><li class="new-bnr-btn-list-item"><a href="/free-demo-alt" class="cmn-btn bnr-btn w-inline-block"><div class="cmn-btn-txt">Chat to Sophiie</div></a></li></ul><ul role="list" class="banner-start-list"><li class="banner-start-list-item first"><div class="banner-start-item-txt">No credit card needed</div></li><li class="banner-start-list-item"><div class="banner-start-item-txt">307k+ calls answered</div></li></ul></div></div><div class="banner-lwr"><div class="banner-img-outer"></div><div class="banner-img-wpr"><img class="banner-img" src="img/openai_hero.png" width="1440" height="1080" alt="banner image" decoding="async" loading="eager" fetchpriority="high"/></div><div class="adio-outer"><a href="#" class="banner-lwr-vdo-wpr w-inline-block"><img src="img/68d2ad06b6c673495eac368e_video-icon.svg" loading="lazy" width="28" height="34" alt="video icon" class="banner-lwr-vdo-icon"/><div class="audio-play-svg w-embed"><svg width="182" height="182" viewBox="0 0 182 182" fill="none" xmlns="http://www.w3.org/2000/svg">
   <!-- Equalizer bars centered -->
 <g transform="translate(91,91)"> <!-- Center at 91,91 -->
 <!-- Left bars -->
@@ -1753,7 +2648,7 @@ a{
   <source src="img/68d3aac164d08a738813a998_dummy.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio></div></div></div></div></div></div></div><div class="receive-ph-sec"><div class="container"><div class="receive-ph-outer"><div class="receive-ph-inr"><div class="row receive-ph-row"><div class="receive-ph-lft"><div class="receive-ph-txt-wpr"><div class="receive-ph-box-outer"><div class="receive-ph-box"><div class="receive-ph-txt-upper"><h2 class="h2-title received">Receive a phone call from <span class="cmn-h2-gradient h2span-gradient">Sophiie</span></h2></div><div class="receive-ph-txt-lwr hide"><div class="receive-ph-frm-outer w-form"><form id="receive-a-phone-form" name="wf-form-Receive-A-Phone-Form" data-name="Receive A Phone Form" method="get" cmn-popup-frm="" class="receive-ph-frm" data-wf-page-id="68d290d493affc6bb3574b20" data-wf-element-id="d2ae9a59-572e-1506-9101-0f4c2393b062" data-turnstile-sitekey="0x4AAAAAAAQTptj2So4dx43e"><div class="receive-ph-frm-each-clm"><label for="name" class="receive-ph-frm-label">First Name <span class="received-frm-star">*</span></label><input class="receive-ph-frm-input w-input" maxlength="256" name="name" data-name="Name" placeholder="Enter your name" type="text" id="name" required=""/></div><div class="receive-ph-frm-each-clm _w-half"><label for="Email" class="receive-ph-frm-label">Email <span class="received-frm-star">*</span></label><input class="receive-ph-frm-input w-input" maxlength="256" name="Email" data-name="Email" placeholder="Enter your email" type="email" id="Email" required=""/></div><div class="receive-ph-frm-each-clm _w-half"><label for="Phone" class="receive-ph-frm-label">Phone <span class="received-frm-star">*</span></label><input class="receive-ph-frm-input w-input" maxlength="256" name="Phone" data-name="Phone" placeholder="What’s your phone number" cmn-phone-fld="" type="tel" id="Phone" required=""/></div><div class="receive-ph-frm-each-clm"><label for="Business-Name" class="receive-ph-frm-label">Business Name <span class="received-frm-star">*</span></label><input class="receive-ph-frm-input w-input" maxlength="256" name="Business-Name" data-name="Business Name" placeholder="Enter your business name" type="text" id="Business-Name" required=""/></div><div class="receive-ph-frm-each-clm"><label for="Industry" class="receive-ph-frm-label">Industry <span class="received-frm-star">*</span></label><select id="Industry" name="Industry" data-name="Industry" required="" class="receive-ph-frm-input select w-select"><option value="Select your business industry">Select your business industry</option><option value="Automotive Services">Automotive Services</option><option value="Construction &amp; Trades">Construction &amp; Trades</option><option value="Financial Services">Financial Services</option><option value="Health &amp; Wellness">Health &amp; Wellness</option><option value="Legal">Legal</option><option value="Medical &amp; Healthcare">Medical &amp; Healthcare</option><option value="Professional Services">Professional Services</option><option value="Technology &amp; IT">Technology &amp; IT</option><option value="Tourism &amp; Hospitality">Tourism &amp; Hospitality</option><option value="Other">Other</option></select></div><div class="receive-ph-frm-sub-wpr"><input type="submit" data-wait="Please wait..." class="cmn-btn receive-ph-frm-sub-btn w-button" value="Get Sophiie to Call Me"/></div><div class="no-credittxt">No credit card required. No obligation. Just results</div></form><div class="success-msg w-form-done"><div>Thank you! Your submission has been received!</div></div><div class="w-form-fail"><div>Oops! Something went wrong while submitting the form.</div></div></div></div><div class="w-embed w-script"><script src="https://js-ap1.hsforms.net/forms/embed/441815940.js" defer></script>
-<div class="hs-form-frame" data-region="ap1" data-form-id="0bcce9b9-d592-4148-bcc6-6a2b7a70e381" data-portal-id="441815940"></div></div></div></div></div></div><div class="receive-ph-rgt last"><div class="receive-ph-img-wpr"><img src="img/68f1df5d8132b99ef29e1c49_received-ph-image.webp" loading="lazy" width="345" height="618" alt="received phone image" class="receive-ph-img"/></div></div></div></div><div class="receive-ph-bg-wpr"><img src="img/68d5100fa58204b249907193_received-frm-call-bg.webp" loading="lazy" width="1240" height="580" alt="received background image" class="receive-ph-bg-img"/></div></div></div></div><div class="what-dose-sec"><div class="container"><div class="sec-head text-center what-dose"><h2 class="h2-title what-dose">Sophiie Can Run <span class="h2-span">Your Entire Office</span></h2><p class="what-dose-para">Sophiie takes care of the day-to-day reception tasks, making life easier for you and your team. </p></div><div class="what-dose-outer"><div class="what-dose-tab-btn-outer"><ul role="list" class="what-dose-tab-btn-list"><li class="what-dose-tab-btn-item active"><div class="what-dose-tab-btn-txt">Answers calls<br/></div></li><li class="what-dose-tab-btn-item"><div class="what-dose-tab-btn-txt">Responds to emails<br/></div></li><li class="what-dose-tab-btn-item"><div class="what-dose-tab-btn-txt">Responds to texts<br/></div></li><li class="what-dose-tab-btn-item"><div class="what-dose-tab-btn-txt">Chatbot<br/></div></li><li class="what-dose-tab-btn-item"><div class="what-dose-tab-btn-txt">Jobs<br/></div></li><li class="what-dose-tab-btn-item"><div class="what-dose-tab-btn-txt">Customer CRM<br/></div></li></ul><div class="tab-highlighted-btn"></div></div><div class="what-dose-tab-view-wpr"><div class="each-tab-view-clm"><div class="each-tab-view-box"><div class="row each-tab-row"><div class="each-tab-lft"><div class="each-tab-lft-inr"><div class="row each-tab-lft-row"><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3975eda9586684621e326_tab-icon1.svg" loading="lazy" width="25" height="23" alt="do as icon1" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Lead Capturing Pro</h3><p class="each-tab-child-para">She gathers essential details from callers, like names, contact info, and service needs, so you never miss an opportunity.</p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3975ed81ccced0135d451_tab-icon2.svg" loading="lazy" width="22" height="26" alt="do as icon2" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Real-Time Call Summaries</h3><p class="each-tab-child-para">Sophiie sends detailed summaries straight to your inbox or CRM, so you always know what’s happening.</p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d39760631376bbcc1bde04_tab-icon3.svg" loading="lazy" width="26" height="27" alt="do as icon3" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Efficient Call Handling</h3><p class="each-tab-child-para">Whether it’s booking appointments, answering FAQs, or taking messages, Sophiie gets it done without breaking a sweat.</p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3975e27e9dcdabc7eb2ab_tab-icon4.svg" loading="lazy" width="26" height="26" alt="do as icon4" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Smart Call Transfers</h3><p class="each-tab-child-para">Sophiie seamlessly routes callers to the right person, team, or department. No confusion, no delays. </p></div></div></div></div></div><div class="each-tab-rgt"><div class="each-tab-rgt-inr"><div class="each-tab-rgt-img-wpr"><img src="img/68d3975f9cea43e15bc3e9f7_tab-view-img1.webp" loading="lazy" width="680" height="513" alt="tab image1" class="each-tab-rgt-img"/></div></div></div></div></div></div><div class="each-tab-view-clm"><div class="each-tab-view-box"><div class="row each-tab-row"><div class="each-tab-lft"><div class="each-tab-lft-inr"><div class="row each-tab-lft-row"><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3975e27e9dcdabc7eb2ab_tab-icon4.svg" loading="lazy" width="26" height="26" alt="do as icon5" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Fast and Friendly Responses</h3><p class="each-tab-child-para">Need a reply in seconds? Sophiie drafts emails with lightning speed, customised to reflect your brand&#x27;s unique tone and style.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5daf19659c0c2d2313_edit.png" loading="lazy" width="26" height="27" alt="do as icon6" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Writes Like Magic</h3><p class="each-tab-child-para">Tell Sophiie what you want to say, and she&#x27;ll craft the perfect email for you—no fuss, no hassle.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5d2b778bf0f7a6eb6a_atom.png" loading="lazy" width="30" height="30" alt="do as icon7" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Knowledge-Based Replies</h3><p class="each-tab-child-para">Sophiie taps into your business&#x27;s knowledge base to deliver accurate, informed responses that showcase your expertise.</p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5dd0e977010a794c07_folder.png" loading="lazy" width="30" height="30" alt="do as icon8" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Attachment Library</h3><p class="each-tab-child-para">Upload frequently used documents, forms, or brochures, and Sophiie will include them in emails as needed—no more digging around your computer.</p></div></div></div></div></div><div class="each-tab-rgt"><div class="each-tab-rgt-inr"><div class="each-tab-rgt-img-wpr"><img src="img/68d3bcc40b13386bba200764_tab-view-img2.webp" loading="lazy" width="1360" height="1025" alt="tab image2" class="each-tab-rgt-img"/></div></div></div></div></div></div><div class="each-tab-view-clm"><div class="each-tab-view-box"><div class="row each-tab-row"><div class="each-tab-lft"><div class="each-tab-lft-inr"><div class="row each-tab-lft-row"><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5daf19659c0c2d2313_edit.png" loading="lazy" width="26" height="27" alt="do as icon9" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Write Smarter, Not Harder</h3><p class="each-tab-child-para">Use Sophiie&#x27;s AI to draft professional, friendly, or casual replies tailored to your brand and customer needs.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5dd0e977010a794c07_folder.png" loading="lazy" width="30" height="30" alt="do as icon10" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Keep Everything in One Place</h3><p class="each-tab-child-para">Manage all your text conversations directly from your Sophiie dashboard—no need to jump between devices or apps.</p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5e4b71dd131b48cfe3_hourglass.png" loading="lazy" width="30" height="30" alt="do as icon11" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Save Time with Suggestions</h3><p class="each-tab-child-para">Sophiie&#x27;s AI suggests responses based on the conversation, making it easy for you to reply faster.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3975eda9586684621e326_tab-icon1.svg" loading="lazy" width="25" height="23" alt="do as icon12" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Customised Messaging</h3><p class="each-tab-child-para">Add your personal touch to AI-drafted texts to ensure every reply feels authentic and on-brand.</p></div></div></div></div></div><div class="each-tab-rgt"><div class="each-tab-rgt-inr"><div class="each-tab-rgt-img-wpr"><img src="img/68d3bcc41983c037fe0fc2b1_tab-view-img3.webp" loading="lazy" width="1360" height="1025" alt="tab image3" class="each-tab-rgt-img"/></div></div></div></div></div></div><div class="each-tab-view-clm"><div class="each-tab-view-box"><div class="row each-tab-row"><div class="each-tab-lft"><div class="each-tab-lft-inr"><div class="row each-tab-lft-row"><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5e8ccd098f7ca0c0d0_question-square.png" loading="lazy" width="30" height="30" alt="do as icon13" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Answering FAQs</h3><p class="each-tab-child-para">Visitors get instant answers to common questions, from pricing to service details.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5d4e5182a6d86b587a_calendar-check.png" loading="lazy" width="30" height="30" alt="do as icon14" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Booking Appointments</h3><p class="each-tab-child-para">Sophiie can guide customers through the booking process seamlessly.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5d92d6157f2195015b_file-check.png" loading="lazy" width="30" height="30" alt="do as icon15" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Collecting Enquiries</h3><p class="each-tab-child-para">Capture leads by gathering names, emails, and service needs in real-time.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5d1e99dae9c3ae4a29_flag.png" loading="lazy" width="30" height="30" alt="do as icon16" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Redirecting Complex Queries</h3><p class="each-tab-child-para">When a human touch is needed, Sophiie flags enquiries for your team to follow up.</p></div></div></div></div></div><div class="each-tab-rgt"><div class="each-tab-rgt-inr"><div class="each-tab-rgt-img-wpr"><img src="img/68d3e82a2348a9eaa5bb3f23_tab--view4.webp" loading="lazy" width="442" height="506" alt="tab image4" class="each-tab-rgt-img"/></div></div></div></div></div></div><div class="each-tab-view-clm"><div class="each-tab-view-box"><div class="row each-tab-row"><div class="each-tab-lft"><div class="each-tab-lft-inr"><div class="row each-tab-lft-row"><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5edc3b555c56ef50c0_left.png" loading="lazy" width="30" height="30" alt="do as icon17" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Track Job Details</h3><p class="each-tab-child-para">View all job-related information in one place, including descriptions, history, and allocated team members.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5e23160ea24ad07d94_list.png" loading="lazy" width="30" height="30" alt="do as icon18" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Status Updates</h3><p class="each-tab-child-para">Easily update and track job statuses, such as pending, in progress, or completed.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5dad9f7327ab613343_calendar-minus.png" loading="lazy" width="30" height="30" alt="do as icon19" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Scheduled Times</h3><p class="each-tab-child-para">Keep your calendar organised with clearly displayed job schedules.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5d0d8f37be41b890d5_bell.png" loading="lazy" width="30" height="30" alt="do as icon20" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Set Job-Specific Reminders</h3><p class="each-tab-child-para">Stay on top of deadlines and follow-ups with custom reminders for each job.</p></div></div></div></div></div><div class="each-tab-rgt"><div class="each-tab-rgt-inr"><div class="each-tab-rgt-img-wpr"><img src="img/68d3bcc5bd3a729c69d1e866_tab-view-img5.webp" loading="lazy" width="1360" height="1025" alt="tab image5" class="each-tab-rgt-img"/></div></div></div></div></div></div><div class="each-tab-view-clm"><div class="each-tab-view-box"><div class="row each-tab-row"><div class="each-tab-lft"><div class="each-tab-lft-inr"><div class="row each-tab-lft-row"><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5d6d7a5300892ee528_grid.png" loading="lazy" width="26" height="27" alt="do as icon21" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Centralised Customer Hub</h3><p class="each-tab-child-para">Keep all your customer details—names, phone numbers, email addresses, and more—in one easy-to-access location.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d39760631376bbcc1bde04_tab-icon3.svg" loading="lazy" width="26" height="27" alt="do as icon22" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Call, Email, or Text with Ease</h3><p class="each-tab-child-para">Reach out to your customers directly from the dashboard without jumping between apps.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3e8017fb11a814845d5d4_fil1.svg" loading="lazy" width="22" height="26" alt="do as icon23" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Detailed Notes</h3><p class="each-tab-child-para">Record important details from conversations or meetings to ensure nothing gets forgotten.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5d0d8f37be41b890d5_bell.png" loading="lazy" width="30" height="30" alt="do as icon24" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Set Reminders</h3><p class="each-tab-child-para">Stay on top of follow-ups, appointments, and deadlines with Sophiie&#x27;s built-in reminder system.</p></div></div></div></div></div><div class="each-tab-rgt"><div class="each-tab-rgt-inr"><div class="each-tab-rgt-img-wpr"><img src="img/68d3bcc5ec0ecb11b992bde4_tab-view-img6.webp" loading="lazy" width="1361" height="1026" alt="tab image6" class="each-tab-rgt-img"/></div></div></div></div></div></div></div></div></div></div><div class="milestone-sec"><img src="img/68d38e755eb8a35247f0b021_milestone-bg.webp" loading="lazy" width="1440" height="432" alt="milestone background image" class="milestone-bg"/><div class="container"><div class="milestone-outer"><div class="row milestone-row"><div class="milestone-clm"><div class="milestone-box"><div class="milestone-nmbr count">24/7</div><h3 class="milestone-title">Availability</h3><p class="milestone-para">Sophiie answers calls and enquiries instantly, ensuring your business never misses an opportunity—even after hours.</p></div></div><div class="milestone-clm"><div class="milestone-box"><div class="milestone-nmbr count">10,000</div><h3 class="milestone-title">Calls at Once</h3><p class="milestone-para">No more busy lines! Sophiie can handle up to 10,000 calls simultaneously, keeping customers happy and engaged.</p></div></div><div class="milestone-clm"><div class="milestone-box"><div class="milestone-nmbr count">90%</div><h3 class="milestone-title">Faster Response Time</h3><p class="milestone-para">Sophiie handles enquiries, providing quick answers and boosting customer satisfaction.</p></div></div></div></div></div></div><div class="connect-tool-sec"><div class="container"><div class="row connebt-tool-row"><div class="connect-tool-lft-clm"><div class="connect-tool-lft-wpr"><div class="connect-tool-list-outer"><ul role="list" class="connect-tool-list"><li class="connect-tool-list-item"><div class="connect-tool-list-item-box"><img src="img/69b40ec6047ce636215c4e6d_servicem8-BtAl8Prs.webp" loading="lazy" width="1920" height="1179" alt="bta icon" class="connect-tool-list-item-box-img"/></div></li><li class="connect-tool-list-item"><div class="connect-tool-list-item-box"><img src="img/69bc0344644500f7c1e478fc_google-calendr-new.png" loading="lazy" width="71" height="71" alt="calender icon" class="connect-tool-list-item-box-img"/></div></li><li class="connect-tool-list-item"><div class="connect-tool-list-item-box"><img src="img/69bc030b43020739d66f0ea6_new-main-img.webp" loading="lazy" width="105" height="99" alt="outlook icon" class="connect-tool-list-item-box-img"/></div></li><li class="connect-tool-list-item"><div class="connect-tool-list-item-box"><img src="img/69b40ec69a0ed31ec990c7f8_download.webp" loading="lazy" width="172" height="148" alt="mail icon" class="connect-tool-list-item-box-img"/></div></li><li class="connect-tool-list-item"><div class="connect-tool-list-item-box"><img src="img/69b40ec6359a8d24e8b08fdf_outlook-calendar-C6iwnjYF.webp" loading="lazy" width="1200" height="1200" alt="outlook logo" class="connect-tool-list-item-box-img"/></div></li><li class="connect-tool-list-item"><div class="connect-tool-list-item-box"><img src="img/69b40ec6d232206d23b372b0_xero-BN17zT_9.svg" loading="lazy" width="1134" height="1134" alt="xero logo" class="connect-tool-list-item-box-img"/></div></li></ul></div><h2 class="h2-title">Connect with the <span class="h2-nw-span">tools you already use</span></h2><p>ServiceM8, Xero, Google Calendar and more — run your entire business from one place.<br/></p></div></div><div class="connect-tool-rgt-clm"><div class="connect-tool-rgt-wpr"><div class="connent-rgt-sm-bx-outer"><div class="each-connect-sm-card first-box"><div class="each-connect-sm-card-img"><img src="img/69b40ec6d232206d23b372b0_xero-BN17zT_9.svg" loading="lazy" width="1134" height="1134" alt="xero icon" class="each-connect-sm-card-img-img"/></div><div class="each-connect-sm-card-txt"><div class="each-connect-sm-title">Invoice Sent</div><p class="each-connect-sm-para">✓ Paid<br/></p></div></div><div class="each-connect-sm-card snd-box"><div class="each-connect-sm-card-img"><img src="img/69bc0344644500f7c1e478fc_google-calendr-new.png" loading="lazy" width="500" height="500" alt="calender icon" class="each-connect-sm-card-img-img"/></div><div class="each-connect-sm-card-txt"><div class="each-connect-sm-title">Job Scheduled</div><p class="each-connect-sm-para">✓ Confirmed<br/></p></div></div><div class="each-connect-sm-card third-box"><div class="each-connect-sm-card-img"><img src="img/69b40ec6047ce636215c4e6d_servicem8-BtAl8Prs.webp" loading="lazy" width="1920" height="1179" alt="bta icon" class="each-connect-sm-card-img-img"/></div><div class="each-connect-sm-card-txt"><div class="each-connect-sm-title">Job Booked</div><p class="each-connect-sm-para">✓ <strong>Synced</strong><br/></p></div></div></div><img src="img/69b415ea0df02b6a55ca26ab_cxonnect-svg.svg" loading="lazy" width="500" height="400" alt="connect right image" class="connect-main-image"/></div></div></div></div></div><div class="listen-sec"><div class="container"><div class="sec-head listen-hd"><div class="listen-hd-lft"><h2 class="h2-title">Listen to Sophiie answer the phone live</h2></div><div class="listen-hd-rgt"><div class="listen-sldr-btn-wpr listen"><div class="listen-sldr-btn listen-prev"><img src="img/68d51ce0354fc6199413e3e4_sldr-arr-lft.svg" loading="lazy" width="16" height="16" alt="slider arrow prev" class="listen-sldr-btn-arr"/></div><div class="listen-sldr-btn nxt listen-nxt"><img src="img/68d51ce0cb4cfb15c58ffbc9_sldr-arr-rgt.svg" loading="lazy" width="16" height="16" alt="slider arrow next" class="listen-sldr-btn-arr"/></div></div></div></div><div class="listen-sldr-outer"><div class="listen-sldr"><div class="listen-sldr-item"><div class="listen-sldr-card audio-player"><div class="listen-sldr-cd-img-wpr"><div class="listen-sldr-cd-img-bx"><img src="img/68f0f7d5b15eaecf0809ba3b_listen-img6.webp" loading="lazy" width="56" height="56" alt="listen imag6" class="listen-sldr-cd-img"/></div><div class="listen-sldr-cd-txt-bx"><h3 class="listen-sldr-cd-title">Elite Electrical</h3><p class="listen-sldr-cd-para">Electrician</p></div></div><div class="listen-audio-wpr"><a href="#" class="listen-audio-bx playbtn w-inline-block"><img src="img/68d6789764a6cb6e951f5de2_play-icon.svg" loading="lazy" width="14" height="18" alt="play icon" class="listen-audio-bx-play"/><img src="img/68d6789754c3dec2a5d5f48e_pause.svg" loading="lazy" width="20" height="14" alt="pause icon" class="listen-audio-bx-pause"/></a><div class="listen-audio-svg-wpr"><div class="w-embed"><svg class="waveSVG" width="195" height="36" viewBox="0 0 195 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<div class="hs-form-frame" data-region="ap1" data-form-id="0bcce9b9-d592-4148-bcc6-6a2b7a70e381" data-portal-id="441815940"></div></div></div></div></div></div><div class="receive-ph-rgt last"><div class="receive-ph-img-wpr"><img src="img/openai_phone.png" loading="lazy" width="345" height="618" alt="received phone image" class="receive-ph-img"/></div></div></div></div><div class="receive-ph-bg-wpr"><img src="img/68d5100fa58204b249907193_received-frm-call-bg.webp" loading="lazy" width="1240" height="580" alt="received background image" class="receive-ph-bg-img"/></div></div></div></div><div class="what-dose-sec"><div class="container"><div class="sec-head text-center what-dose"><h2 class="h2-title what-dose">Sophiie Can Run <span class="h2-span">Your Entire Office</span></h2><p class="what-dose-para">Sophiie takes care of the day-to-day reception tasks, making life easier for you and your team. </p></div><div class="what-dose-outer"><div class="what-dose-tab-btn-outer"><ul role="list" class="what-dose-tab-btn-list"><li class="what-dose-tab-btn-item active"><div class="what-dose-tab-btn-txt">Answers calls<br/></div></li><li class="what-dose-tab-btn-item"><div class="what-dose-tab-btn-txt">Responds to emails<br/></div></li><li class="what-dose-tab-btn-item"><div class="what-dose-tab-btn-txt">Responds to texts<br/></div></li><li class="what-dose-tab-btn-item"><div class="what-dose-tab-btn-txt">Chatbot<br/></div></li><li class="what-dose-tab-btn-item"><div class="what-dose-tab-btn-txt">Jobs<br/></div></li><li class="what-dose-tab-btn-item"><div class="what-dose-tab-btn-txt">Customer CRM<br/></div></li></ul><div class="tab-highlighted-btn"></div></div><div class="what-dose-tab-view-wpr"><div class="each-tab-view-clm"><div class="each-tab-view-box"><div class="row each-tab-row"><div class="each-tab-lft"><div class="each-tab-lft-inr"><div class="row each-tab-lft-row"><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3975eda9586684621e326_tab-icon1.svg" loading="lazy" width="25" height="23" alt="do as icon1" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Lead Capturing Pro</h3><p class="each-tab-child-para">She gathers essential details from callers, like names, contact info, and service needs, so you never miss an opportunity.</p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3975ed81ccced0135d451_tab-icon2.svg" loading="lazy" width="22" height="26" alt="do as icon2" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Real-Time Call Summaries</h3><p class="each-tab-child-para">Sophiie sends detailed summaries straight to your inbox or CRM, so you always know what’s happening.</p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d39760631376bbcc1bde04_tab-icon3.svg" loading="lazy" width="26" height="27" alt="do as icon3" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Efficient Call Handling</h3><p class="each-tab-child-para">Whether it’s booking appointments, answering FAQs, or taking messages, Sophiie gets it done without breaking a sweat.</p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3975e27e9dcdabc7eb2ab_tab-icon4.svg" loading="lazy" width="26" height="26" alt="do as icon4" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Smart Call Transfers</h3><p class="each-tab-child-para">Sophiie seamlessly routes callers to the right person, team, or department. No confusion, no delays. </p></div></div></div></div></div><div class="each-tab-rgt"><div class="each-tab-rgt-inr"><div class="each-tab-rgt-img-wpr"><img src="img/68d3975f9cea43e15bc3e9f7_tab-view-img1.webp" loading="lazy" width="680" height="513" alt="tab image1" class="each-tab-rgt-img"/></div></div></div></div></div></div><div class="each-tab-view-clm"><div class="each-tab-view-box"><div class="row each-tab-row"><div class="each-tab-lft"><div class="each-tab-lft-inr"><div class="row each-tab-lft-row"><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3975e27e9dcdabc7eb2ab_tab-icon4.svg" loading="lazy" width="26" height="26" alt="do as icon5" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Fast and Friendly Responses</h3><p class="each-tab-child-para">Need a reply in seconds? Sophiie drafts emails with lightning speed, customised to reflect your brand&#x27;s unique tone and style.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5daf19659c0c2d2313_edit.png" loading="lazy" width="26" height="27" alt="do as icon6" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Writes Like Magic</h3><p class="each-tab-child-para">Tell Sophiie what you want to say, and she&#x27;ll craft the perfect email for you—no fuss, no hassle.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5d2b778bf0f7a6eb6a_atom.png" loading="lazy" width="30" height="30" alt="do as icon7" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Knowledge-Based Replies</h3><p class="each-tab-child-para">Sophiie taps into your business&#x27;s knowledge base to deliver accurate, informed responses that showcase your expertise.</p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5dd0e977010a794c07_folder.png" loading="lazy" width="30" height="30" alt="do as icon8" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Attachment Library</h3><p class="each-tab-child-para">Upload frequently used documents, forms, or brochures, and Sophiie will include them in emails as needed—no more digging around your computer.</p></div></div></div></div></div><div class="each-tab-rgt"><div class="each-tab-rgt-inr"><div class="each-tab-rgt-img-wpr"><img src="img/68d3bcc40b13386bba200764_tab-view-img2.webp" loading="lazy" width="1360" height="1025" alt="tab image2" class="each-tab-rgt-img"/></div></div></div></div></div></div><div class="each-tab-view-clm"><div class="each-tab-view-box"><div class="row each-tab-row"><div class="each-tab-lft"><div class="each-tab-lft-inr"><div class="row each-tab-lft-row"><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5daf19659c0c2d2313_edit.png" loading="lazy" width="26" height="27" alt="do as icon9" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Write Smarter, Not Harder</h3><p class="each-tab-child-para">Use Sophiie&#x27;s AI to draft professional, friendly, or casual replies tailored to your brand and customer needs.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5dd0e977010a794c07_folder.png" loading="lazy" width="30" height="30" alt="do as icon10" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Keep Everything in One Place</h3><p class="each-tab-child-para">Manage all your text conversations directly from your Sophiie dashboard—no need to jump between devices or apps.</p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5e4b71dd131b48cfe3_hourglass.png" loading="lazy" width="30" height="30" alt="do as icon11" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Save Time with Suggestions</h3><p class="each-tab-child-para">Sophiie&#x27;s AI suggests responses based on the conversation, making it easy for you to reply faster.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3975eda9586684621e326_tab-icon1.svg" loading="lazy" width="25" height="23" alt="do as icon12" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Customised Messaging</h3><p class="each-tab-child-para">Add your personal touch to AI-drafted texts to ensure every reply feels authentic and on-brand.</p></div></div></div></div></div><div class="each-tab-rgt"><div class="each-tab-rgt-inr"><div class="each-tab-rgt-img-wpr"><img src="img/68d3bcc41983c037fe0fc2b1_tab-view-img3.webp" loading="lazy" width="1360" height="1025" alt="tab image3" class="each-tab-rgt-img"/></div></div></div></div></div></div><div class="each-tab-view-clm"><div class="each-tab-view-box"><div class="row each-tab-row"><div class="each-tab-lft"><div class="each-tab-lft-inr"><div class="row each-tab-lft-row"><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5e8ccd098f7ca0c0d0_question-square.png" loading="lazy" width="30" height="30" alt="do as icon13" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Answering FAQs</h3><p class="each-tab-child-para">Visitors get instant answers to common questions, from pricing to service details.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5d4e5182a6d86b587a_calendar-check.png" loading="lazy" width="30" height="30" alt="do as icon14" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Booking Appointments</h3><p class="each-tab-child-para">Sophiie can guide customers through the booking process seamlessly.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5d92d6157f2195015b_file-check.png" loading="lazy" width="30" height="30" alt="do as icon15" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Collecting Enquiries</h3><p class="each-tab-child-para">Capture leads by gathering names, emails, and service needs in real-time.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5d1e99dae9c3ae4a29_flag.png" loading="lazy" width="30" height="30" alt="do as icon16" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Redirecting Complex Queries</h3><p class="each-tab-child-para">When a human touch is needed, Sophiie flags enquiries for your team to follow up.</p></div></div></div></div></div><div class="each-tab-rgt"><div class="each-tab-rgt-inr"><div class="each-tab-rgt-img-wpr"><img src="img/68d3e82a2348a9eaa5bb3f23_tab--view4.webp" loading="lazy" width="442" height="506" alt="tab image4" class="each-tab-rgt-img"/></div></div></div></div></div></div><div class="each-tab-view-clm"><div class="each-tab-view-box"><div class="row each-tab-row"><div class="each-tab-lft"><div class="each-tab-lft-inr"><div class="row each-tab-lft-row"><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5edc3b555c56ef50c0_left.png" loading="lazy" width="30" height="30" alt="do as icon17" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Track Job Details</h3><p class="each-tab-child-para">View all job-related information in one place, including descriptions, history, and allocated team members.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5e23160ea24ad07d94_list.png" loading="lazy" width="30" height="30" alt="do as icon18" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Status Updates</h3><p class="each-tab-child-para">Easily update and track job statuses, such as pending, in progress, or completed.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5dad9f7327ab613343_calendar-minus.png" loading="lazy" width="30" height="30" alt="do as icon19" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Scheduled Times</h3><p class="each-tab-child-para">Keep your calendar organised with clearly displayed job schedules.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5d0d8f37be41b890d5_bell.png" loading="lazy" width="30" height="30" alt="do as icon20" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Set Job-Specific Reminders</h3><p class="each-tab-child-para">Stay on top of deadlines and follow-ups with custom reminders for each job.</p></div></div></div></div></div><div class="each-tab-rgt"><div class="each-tab-rgt-inr"><div class="each-tab-rgt-img-wpr"><img src="img/68d3bcc5bd3a729c69d1e866_tab-view-img5.webp" loading="lazy" width="1360" height="1025" alt="tab image5" class="each-tab-rgt-img"/></div></div></div></div></div></div><div class="each-tab-view-clm"><div class="each-tab-view-box"><div class="row each-tab-row"><div class="each-tab-lft"><div class="each-tab-lft-inr"><div class="row each-tab-lft-row"><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5d6d7a5300892ee528_grid.png" loading="lazy" width="26" height="27" alt="do as icon21" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Centralised Customer Hub</h3><p class="each-tab-child-para">Keep all your customer details—names, phone numbers, email addresses, and more—in one easy-to-access location.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d39760631376bbcc1bde04_tab-icon3.svg" loading="lazy" width="26" height="27" alt="do as icon22" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Call, Email, or Text with Ease</h3><p class="each-tab-child-para">Reach out to your customers directly from the dashboard without jumping between apps.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3e8017fb11a814845d5d4_fil1.svg" loading="lazy" width="22" height="26" alt="do as icon23" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Detailed Notes</h3><p class="each-tab-child-para">Record important details from conversations or meetings to ensure nothing gets forgotten.<br/></p></div></div><div class="each-tab-child-clm"><div class="each-tab-child-box"><div class="each-tab-child-bc-icon"><img src="img/68d3de5d0d8f37be41b890d5_bell.png" loading="lazy" width="30" height="30" alt="do as icon24" class="each-tab-child-bc-icon-img"/></div><h3 class="each-tab-child-title">Set Reminders</h3><p class="each-tab-child-para">Stay on top of follow-ups, appointments, and deadlines with Sophiie&#x27;s built-in reminder system.</p></div></div></div></div></div><div class="each-tab-rgt"><div class="each-tab-rgt-inr"><div class="each-tab-rgt-img-wpr"><img src="img/68d3bcc5ec0ecb11b992bde4_tab-view-img6.webp" loading="lazy" width="1361" height="1026" alt="tab image6" class="each-tab-rgt-img"/></div></div></div></div></div></div></div></div></div></div><div class="milestone-sec"><img src="img/68d38e755eb8a35247f0b021_milestone-bg.webp" loading="lazy" width="1440" height="432" alt="milestone background image" class="milestone-bg"/><div class="container"><div class="milestone-outer"><div class="row milestone-row"><div class="milestone-clm"><div class="milestone-box"><div class="milestone-nmbr count">24/7</div><h3 class="milestone-title">Availability</h3><p class="milestone-para">Sophiie answers calls and enquiries instantly, ensuring your business never misses an opportunity—even after hours.</p></div></div><div class="milestone-clm"><div class="milestone-box"><div class="milestone-nmbr count">10,000</div><h3 class="milestone-title">Calls at Once</h3><p class="milestone-para">No more busy lines! Sophiie can handle up to 10,000 calls simultaneously, keeping customers happy and engaged.</p></div></div><div class="milestone-clm"><div class="milestone-box"><div class="milestone-nmbr count">90%</div><h3 class="milestone-title">Faster Response Time</h3><p class="milestone-para">Sophiie handles enquiries, providing quick answers and boosting customer satisfaction.</p></div></div></div></div></div></div><div class="connect-tool-sec"><div class="container"><div class="row connebt-tool-row"><div class="connect-tool-lft-clm"><div class="connect-tool-lft-wpr"><div class="connect-tool-list-outer"><ul role="list" class="connect-tool-list"><li class="connect-tool-list-item"><div class="connect-tool-list-item-box"><img src="img/69b40ec6047ce636215c4e6d_servicem8-BtAl8Prs.webp" loading="lazy" width="1920" height="1179" alt="bta icon" class="connect-tool-list-item-box-img"/></div></li><li class="connect-tool-list-item"><div class="connect-tool-list-item-box"><img src="img/69bc0344644500f7c1e478fc_google-calendr-new.png" loading="lazy" width="71" height="71" alt="calender icon" class="connect-tool-list-item-box-img"/></div></li><li class="connect-tool-list-item"><div class="connect-tool-list-item-box"><img src="img/69bc030b43020739d66f0ea6_new-main-img.webp" loading="lazy" width="105" height="99" alt="outlook icon" class="connect-tool-list-item-box-img"/></div></li><li class="connect-tool-list-item"><div class="connect-tool-list-item-box"><img src="img/69b40ec69a0ed31ec990c7f8_download.webp" loading="lazy" width="172" height="148" alt="mail icon" class="connect-tool-list-item-box-img"/></div></li><li class="connect-tool-list-item"><div class="connect-tool-list-item-box"><img src="img/69b40ec6359a8d24e8b08fdf_outlook-calendar-C6iwnjYF.webp" loading="lazy" width="1200" height="1200" alt="outlook logo" class="connect-tool-list-item-box-img"/></div></li><li class="connect-tool-list-item"><div class="connect-tool-list-item-box"><img src="img/69b40ec6d232206d23b372b0_xero-BN17zT_9.svg" loading="lazy" width="1134" height="1134" alt="xero logo" class="connect-tool-list-item-box-img"/></div></li></ul></div><h2 class="h2-title">Connect with the <span class="h2-nw-span">tools you already use</span></h2><p>ServiceM8, Xero, Google Calendar and more — run your entire business from one place.<br/></p></div></div><div class="connect-tool-rgt-clm"><div class="connect-tool-rgt-wpr"><div class="connent-rgt-sm-bx-outer"><div class="each-connect-sm-card first-box"><div class="each-connect-sm-card-img"><img src="img/69b40ec6d232206d23b372b0_xero-BN17zT_9.svg" loading="lazy" width="1134" height="1134" alt="xero icon" class="each-connect-sm-card-img-img"/></div><div class="each-connect-sm-card-txt"><div class="each-connect-sm-title">Invoice Sent</div><p class="each-connect-sm-para">✓ Paid<br/></p></div></div><div class="each-connect-sm-card snd-box"><div class="each-connect-sm-card-img"><img src="img/69bc0344644500f7c1e478fc_google-calendr-new.png" loading="lazy" width="500" height="500" alt="calender icon" class="each-connect-sm-card-img-img"/></div><div class="each-connect-sm-card-txt"><div class="each-connect-sm-title">Job Scheduled</div><p class="each-connect-sm-para">✓ Confirmed<br/></p></div></div><div class="each-connect-sm-card third-box"><div class="each-connect-sm-card-img"><img src="img/69b40ec6047ce636215c4e6d_servicem8-BtAl8Prs.webp" loading="lazy" width="1920" height="1179" alt="bta icon" class="each-connect-sm-card-img-img"/></div><div class="each-connect-sm-card-txt"><div class="each-connect-sm-title">Job Booked</div><p class="each-connect-sm-para">✓ <strong>Synced</strong><br/></p></div></div></div><img src="img/69b415ea0df02b6a55ca26ab_cxonnect-svg.svg" loading="lazy" width="500" height="400" alt="connect right image" class="connect-main-image"/></div></div></div></div></div><div class="listen-sec"><div class="container"><div class="sec-head listen-hd"><div class="listen-hd-lft"><h2 class="h2-title">Listen to Sophiie answer the phone live</h2></div><div class="listen-hd-rgt"><div class="listen-sldr-btn-wpr listen"><div class="listen-sldr-btn listen-prev"><img src="img/68d51ce0354fc6199413e3e4_sldr-arr-lft.svg" loading="lazy" width="16" height="16" alt="slider arrow prev" class="listen-sldr-btn-arr"/></div><div class="listen-sldr-btn nxt listen-nxt"><img src="img/68d51ce0cb4cfb15c58ffbc9_sldr-arr-rgt.svg" loading="lazy" width="16" height="16" alt="slider arrow next" class="listen-sldr-btn-arr"/></div></div></div></div><div class="listen-sldr-outer"><div class="listen-sldr"><div class="listen-sldr-item"><div class="listen-sldr-card audio-player"><div class="listen-sldr-cd-img-wpr"><div class="listen-sldr-cd-img-bx"><img src="img/68f0f7d5b15eaecf0809ba3b_listen-img6.webp" loading="lazy" width="56" height="56" alt="listen imag6" class="listen-sldr-cd-img"/></div><div class="listen-sldr-cd-txt-bx"><h3 class="listen-sldr-cd-title">Elite Electrical</h3><p class="listen-sldr-cd-para">Electrician</p></div></div><div class="listen-audio-wpr"><a href="#" class="listen-audio-bx playbtn w-inline-block"><img src="img/68d6789764a6cb6e951f5de2_play-icon.svg" loading="lazy" width="14" height="18" alt="play icon" class="listen-audio-bx-play"/><img src="img/68d6789754c3dec2a5d5f48e_pause.svg" loading="lazy" width="20" height="14" alt="pause icon" class="listen-audio-bx-pause"/></a><div class="listen-audio-svg-wpr"><div class="w-embed"><svg class="waveSVG" width="195" height="36" viewBox="0 0 195 36" fill="none" xmlns="http://www.w3.org/2000/svg">
 <rect x="1" y="13" width="2" height="10" rx="1" fill="#9CA3AF"/>
 <rect x="5" y="14" width="2" height="8" rx="1" fill="#9CA3AF"/>
 <rect x="9" y="16" width="2" height="4" rx="1" fill="#9CA3AF"/>
@@ -1964,12 +2859,9 @@ a{
 <rect x="181" y="4" width="2" height="28" rx="1" fill="#9CA3AF"/>
 <rect x="185" y="12" width="2" height="12" rx="1" fill="#9CA3AF"/>
 <rect x="189" y="11.5" width="2" height="13" rx="1" fill="#9CA3AF"/>
-<rect x="193" y="16" width="2" height="4" rx="1" fill="#9CA3AF"/>
-<circle class="playHead" cx="2" cy="18" r="2" fill="#16425A"/>
-</svg></div></div></div><div class="audio-embaded w-embed"><audio class="audio" controls class="custom-audio">
   <source src="img/68f1e27d3b621db6589b903f_prime-building-projects.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
-</audio></div></div></div></div><div class="hm-industry-after"></div></div></div></div><div class="seamless-sec"><div class="container"><div class="sec-head seamless-hd"><div class="seamless-hd-lft"><h2 class="h2-title">Seamless Communication &amp; Smart Workflow Automation for Businesses</h2></div><div class="seamless-hd-rgt"><div class="seamless-hd-rgt-inr"><p class="seamless-hd-rgt-p">Streamline communication, automate tasks, and stay organised with Sophiie. ensuring efficiency, professionalism, and seamless workflow management.</p><ul role="list" class="seamless-hd-rgt-btn-lst"><li class="seamless-hd-rgt-btn-item"><a href="/free-demo-alt" class="cmn-btn seamless-hd-btn w-inline-block"><div class="cmn-btn-txt">Learn More</div><div class="cmn-btn-after"></div></a></li><li class="seamless-hd-rgt-btn-item last"><a href="#" class="cmn-btn seamless-hd-btn border w-inline-block"><div class="cmn-btn-txt">Learn more</div><div class="cmn-btn-after"></div></a></li></ul></div></div></div><div class="seamless-outer"><div class="row seamless-row"><div class="seamless-clm"><div class="seamless-bx"><div class="seamless-bg-wpr"><img src="img/68d5242342226ba58df2e00e_seamless-bg1.webp" loading="lazy" width="713" height="360" alt="seamless image" class="seamless-bg"/></div><div class="seamless-bx-txt"><div class="seamless-bx-txt-inr one"><h3 class="h3-title seamless-bx-title">Never Miss a Call</h3><p class="seamless-bx-para">Sophiie ensures every patient’s enquiry is handled, even during peak hours.</p></div></div></div></div><div class="seamless-clm even"><div class="seamless-bx"><div class="seamless-bg-wpr"><img src="img/68d52423165946e69a737c0b_seamless-bg2.avif" loading="lazy" width="503" height="360" alt="seamless image" class="seamless-bg"/></div><div class="seamless-bx-txt"><div class="seamless-bx-txt-inr two"><h3 class="h3-title seamless-bx-title">Save Time</h3><p class="seamless-bx-para">Automate routine tasks like appointment scheduling and FAQs, freeing your staff to focus on care.</p></div></div></div></div><div class="seamless-clm even"><div class="seamless-bx"><div class="seamless-bg-wpr"><img src="img/68d52423220ab45dd9cf8cb6_seamless-bg3.webp" loading="lazy" width="504" height="360" alt="seamless image" class="seamless-bg"/></div><div class="seamless-bx-txt"><div class="seamless-bx-txt-inr three"><h3 class="h3-title seamless-bx-title">Enhance Professionalism</h3><p class="seamless-bx-para">Provide a consistent, high-quality experience for every patient interaction.</p></div></div></div></div><div class="seamless-clm"><div class="seamless-bx"><div class="seamless-bg-wpr"><img src="img/68d524230d0bcd5172f426fc_seamless-bg4.webp" loading="lazy" width="712" height="360" alt="seamless image" class="seamless-bg"/></div><div class="seamless-bx-txt"><div class="seamless-bx-txt-inr four"><h3 class="h3-title seamless-bx-title">Stay Organised</h3><p class="seamless-bx-para">Centralise patient details, call summaries, and schedules in one easy-to-use system.</p></div></div></div></div></div></div></div></div><div class="hm-industry-sec"><div class="container"><div class="sec-head industry-hd"><div class="industry-hd-lft"><h2 class="h2-title">Tailored AI-Powered Solutions for Every Service Industry</h2></div><div class="industry-hd-rgt"><div class="listen-sldr-btn-wpr hm-industry"><div class="listen-sldr-btn indus-prev"><img src="img/68d51ce0354fc6199413e3e4_sldr-arr-lft.svg" loading="lazy" width="16" height="16" alt="arrow" class="listen-sldr-btn-arr"/></div><div class="listen-sldr-btn nxt indus-nxt"><img src="img/68d51ce0cb4cfb15c58ffbc9_sldr-arr-rgt.svg" loading="lazy" width="16" height="16" alt="arrow" class="listen-sldr-btn-arr"/></div></div></div></div><div class="why-indus-lv-outer"><div class="w-dyn-list"><div role="list" class="why-indus-chs-sldr hm-industry-sldr w-dyn-items"><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/6924501205a9a3c71accb77a_electri-img.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI Tools for Electricians</h3></div><p class="hm-industry-sldr-para full">AI solutions that help electricians respond instantly to urgent fault calls, automate scheduling, and capture more high-value jobs.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/electricians" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/69254715b77c21d1739f3e5e_image%20(82).jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI for Plumbers</h3></div><p class="hm-industry-sldr-para full">AI for plumbers that captures emergency calls instantly, automates job scheduling, and helps you secure more high-value plumbing work.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/plumber" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/692466d89b4cc953fd32bdc3_air-conditionar-card.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI for HVAC Business​</h3></div><p class="hm-industry-sldr-para full">AI tools that help HVAC and air-conditioning technicians answer calls instantly, manage bookings, and respond faster to urgent cooling and heating jobs.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/air-conditioning-hvac" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/69258289d9b6ad65ad8cca95_image%20-%202025-11-25T154843.501.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI Tools for Landscaping​</h3></div><p class="hm-industry-sldr-para full">AI solutions that help landscapers secure more bookings, manage scheduling, and respond faster to client inquiries year-round.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/landscaping" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/692562bad17a7cc08013b320_image%20-%202025-11-25T133258.910.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI Tools &amp; Solutions for Carpenters</h3></div><p class="hm-industry-sldr-para full">AI solutions designed to help carpenters automate calls, manage bookings, and stay organised while taking on more high-value jobs.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/carpenters" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/6925676781684d98b04b9155_image%20-%202025-11-25T135256.583.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI for Cleaning Business</h3></div><p class="hm-industry-sldr-para full">AI tools that help cleaning businesses secure more bookings, automate inquiries, and stay organised with faster job scheduling.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/cleaners" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/6925773f4abf5eccfa8847d9_image%20-%202025-11-25T150034.599.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI Tools for Fire Service Ops</h3></div><p class="hm-industry-sldr-para full">AI tools that support fire service contractors with instant call answering, job scheduling, and improved compliance workflows.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/fire-services" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/69257a3d7078bc023ebebbab_image%20-%202025-11-25T151316.373.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI Tools for Flooring Specialists</h3></div><p class="hm-industry-sldr-para full">AI that helps flooring specialists manage client inquiries, book jobs faster, and streamline operations from quote to installation.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/flooring" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/69258bd0c7a06d185eb6ad19_image%20-%202025-11-25T162819.191.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI for Painters</h3></div><p class="hm-industry-sldr-para full">AI-powered solutions that help painters manage calls, schedule jobs faster, and stay fully booked with less admin.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/professional-painters" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/69257df26e511284e6f82313_image%20-%202025-11-25T152908.832.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI Receptionist for Handyman Services</h3></div><p class="hm-industry-sldr-para full">AI tools for handymen and property maintenance pros to automate calls, capture more jobs, and simplify day-to-day scheduling.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/handyman-property-maintenance" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/69258504e86301a387ba48f6_image%20-%202025-11-25T155918.380.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI tools for Plasterers</h3></div><p class="hm-industry-sldr-para full">AI tools for plasterers to handle calls, manage bookings, and keep jobs running smoothly without admin delays.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/plastering" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/69258905e5e2a020c6b73d46_image%20-%202025-11-25T161623.803.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI Tools for Pool Cleaners</h3></div><p class="hm-industry-sldr-para full">AI tools that help pool maintenance specialists automate client communication, streamline bookings, and manage recurring jobs with ease.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/pool-maintenance" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/6925744f7078bc023ebc9f07_image%20-%202025-11-25T144758.679.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI Tools for Fencing Contractors</h3></div><p class="hm-industry-sldr-para full">AI-powered tools that help fencing contractors handle inquiries faster, streamline quotes, and keep projects on schedule.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/fencing" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/69256f29d72ae105a9d65797_image%20-%202025-11-25T142602.642.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI Tools for Concrete Specialists</h3></div><p class="hm-industry-sldr-para full">AI for concreters that automates calls, manages schedules, and helps you secure more jobs without the admin overload.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/concreting" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/692571b841fadfa837a80726_image%20-%202025-11-25T143658.887.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI Tools for Roofing Companies</h3></div><p class="hm-industry-sldr-para full">AI tools that help roofing contractors capture urgent calls, book inspections faster, and streamline job management from start to finish.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/roofing" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/69255ae4c797f749c232061f_image%20-%202025-11-25T125933.237.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI for Bricklaying Contractors</h3></div><p class="hm-industry-sldr-para full">Boost your bricklaying business with AI that handles calls, scheduling, quotes, and job management to keep projects moving smoothly.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/bricklaying" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/6925539e8029f84e594d70ad_image%20(91).jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI Tools &amp; Solutions for Arborists</h3></div><p class="hm-industry-sldr-para full">AI tools that help arborists manage bookings, answer calls instantly, and schedule tree work faster for safer, more efficient operations.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/arborist" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/69255e14f449e04a623a42c4_image%20-%202025-11-25T131242.057.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI for Builders</h3></div><p class="hm-industry-sldr-para full">AI-powered tools that help builders streamline calls, manage job schedules, and stay responsive to clients throughout every project stage.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/builders-job" class="hm-industry-sldr-link w-inline-block"></a></div></div></div></div><div class="hm-industry-after"></div></div></div></div><div class="testimonial-sec"><div class="container"><div class="testimonial-outer"><div class="row testimonial-row"><div class="testimonial-lft-clm"><div class="testimonial-lft-wpr"><div class="w-dyn-list"><div role="list" class="testimonial-sldr w-dyn-items"><div role="listitem" class="testimonial-sldr-item w-dyn-item"><div class="testimonial-sldr-card"><img src="img/68d5397a17e3ca3571f7f958_five-star.svg" loading="lazy" width="116" height="20" alt="star icon" class="testimonial-star"/><p class="testimonial-sldr-para">I&#x27;ve been using Sophiie AI since January 2025, and I am beyond impressed with its capabilities. The call quality, the intelligence, and the way Sophiie understands and responds are simply top-notch. It has significantly streamlined my workflow, handling calls with precision and professionalism.</p><div class="testimonial-sldr-client-wpr"><div class="testimonial-sldr-client-bx"><img src="img/68f0e493101b0407cf1a716c_68d6857aef3f46c0a87919e7_finance.png" loading="lazy" width="70" height="70" alt="client image" class="testimonial-sldr-client-bx-img"/></div><div class="testimonial-sldr-client-txt"><div class="testimonial-sldr-client-name">Tracey Franco</div><p class="testimonial-sldr-client-deg">Finance Corp</p></div></div></div></div><div role="listitem" class="testimonial-sldr-item w-dyn-item"><div class="testimonial-sldr-card"><img src="img/68d5397a17e3ca3571f7f958_five-star.svg" loading="lazy" width="116" height="20" alt="star icon" class="testimonial-star"/><p class="testimonial-sldr-para">Sophiie has been an absolute game-changer for our pest control business! For the past month, this digital assistant has seamlessly integrated into our call handling process, ensuring we never miss a potential customer. Before Sophiie, we struggled to keep up with incoming calls, especially during peak seasons</p><div class="testimonial-sldr-client-wpr"><div class="testimonial-sldr-client-bx"><img src="img/68f0e4c61cb9944ec2ebcf2e_68d6857abf8c0e239b7d9b28_pest-control.png" loading="lazy" width="70" height="70" alt="client image" class="testimonial-sldr-client-bx-img"/></div><div class="testimonial-sldr-client-txt"><div class="testimonial-sldr-client-name">Moira Scott</div><p class="testimonial-sldr-client-deg">Your Local Termite and Pest Control</p></div></div></div></div><div role="listitem" class="testimonial-sldr-item w-dyn-item"><div class="testimonial-sldr-card"><img src="img/68d5397a17e3ca3571f7f958_five-star.svg" loading="lazy" width="116" height="20" alt="star icon" class="testimonial-star"/><p class="testimonial-sldr-para">Great product, super handy if you&#x27;re a busy small business owner like me, not only are calls answered but the clients name and needs are listed so when you finish your task you can contact the client back with everything they need to progress forward. Cost Effective, no sick days,  no holidays 24/7 answering your calls. Sophiie is a must for any small business!!</p><div class="testimonial-sldr-client-wpr"><div class="testimonial-sldr-client-bx"><img src="img/68f0e4fa8c3d167cb56c715c_68d6857aef3f46c0a8791a11_keast.png" loading="lazy" width="70" height="70" alt="client image" class="testimonial-sldr-client-bx-img"/></div><div class="testimonial-sldr-client-txt"><div class="testimonial-sldr-client-name">Chris Keast</div><p class="testimonial-sldr-client-deg">Keast Blinds</p></div></div></div></div></div></div><div class="testimonial-sldr-arr-outer client-arr"><div class="listen-sldr-btn-wpr"><div class="listen-sldr-btn testimnl-prev"><img src="img/68d51ce0354fc6199413e3e4_sldr-arr-lft.svg" loading="lazy" width="16" height="16" alt="arrow" class="listen-sldr-btn-arr"/></div><div class="listen-sldr-btn nxt testimnl-next"><img src="img/68d51ce0cb4cfb15c58ffbc9_sldr-arr-rgt.svg" loading="lazy" width="16" height="16" alt="arrow" class="listen-sldr-btn-arr"/></div></div></div></div></div><div class="testimonial-rgt-clm"><div class="testimonial-rgt-wpr"><div class="testimonial-img-wpr"><img src="img/68d5397af9266dfacc8d0d70_testimonials-rgt-img.webp" loading="lazy" width="544" height="496" alt="testimonials image" class="testimonial-img"/></div></div></div></div></div></div></div><div class="trust-sec"><img src="img/68d53ed00069dd75ab3b5776_build-trustbg.jpg" loading="lazy" width="1440" height="624" alt="trust background" class="trust-bg-img"/><div class="container"><div class="trust-inr"><div class="row trust-row"><div class="trust-lft-clm"><div class="trust-lft-txt"><h2 class="h2-title trust-lft-title">Build Trust and Efficiency with Sophiie</h2><p class="trust-lft-para">Sophiie handles all enquiries and eliminates admin tasks like follow-ups and scheduling, keeping your business efficient and stress-free.</p><div class="trust-btn-wpr"><a href="/free-demo-alt" class="cmn-btn get-started w-inline-block"><div class="cmn-btn-txt">Get Started Today</div></a></div></div></div><div class="trust-rgt-clm last"><div class="trust-rgt-wpr"><div class="trust-rgt-img-wpr"><img src="img/68d53ed0367f73dfd1b611e7_build-trust-img.webp" loading="lazy" width="503" height="561" alt="trust image" class="trust-rgt-img"/></div></div></div></div></div></div></div><div class="news-sec"><div class="container"><div class="news-outer"><div class="row news-row"><div class="news-lft-clm"><div class="news-lft-txt"><div class="news-inner-wrap"><h2 class="h2-title news-lft-title">From the news</h2><p class="news-lft-para">The latest industry news, interviews, technologies, and resources.</p></div><div class="news-btn-wpr"><a href="/news" class="cmn-btn border w-inline-block"><div class="cmn-btn-txt">View all posts</div></a></div></div></div><div class="news-rgt-clm"><div class="news-rgt-inr"><div class="w-dyn-list"><div role="list" class="row news-rgt-row w-dyn-items"><div role="listitem" class="news-clm w-dyn-item"><div class="news-card"><div class="news-img-wpr"><img src="img/69e9cc953105f3a163ea0c87_outdoor%20hvac%20units.jpg" loading="lazy" width="600" height="600" alt="blog image" class="news-img"/></div><div class="news-txt-wpr"><div class="w-dyn-list"><div role="list" class="hm-category-list w-dyn-items"><div role="listitem" class="hm-category-clm w-dyn-item"><div class="category-tag">Smart Business</div></div></div></div><div class="news-title-wpr"><h3 class="h3-title news-bx-title">Keep Autumn Cash Flow Steady with AI HVAC Invoice Reminders</h3><div class="news-title-arr-wpr"><img src="img/68d52daf438c1a007682df56_industry-sldr-bx-arr.svg" loading="lazy" width="16" height="16" alt="arrow" class="news-title-arr"/></div></div><p class="news-card-para">Late autumn is when unpaid summer invoices start catching up—but with AI invoice follow-up, chasing payments no longer has to eat into your day.</p></div><a href="/news/keep-autumn-cash-flow-steady-with-ai-hvac-invoice-reminders" class="hm-blg-link">Text Link</a></div></div><div role="listitem" class="news-clm w-dyn-item"><div class="news-card"><div class="news-img-wpr"><img src="img/69e828569427f8a561200122_pile%20of%20dry%20autumn%20leaves%20with%20leaf%20rake.jpg" loading="lazy" width="600" height="600" alt="blog image" class="news-img"/></div><div class="news-txt-wpr"><div class="w-dyn-list"><div role="list" class="hm-category-list w-dyn-items"><div role="listitem" class="hm-category-clm w-dyn-item"><div class="category-tag">Smart Business</div></div></div></div><div class="news-title-wpr"><h3 class="h3-title news-bx-title">Secure More Autumn Landscaping Work by Sending Quotes First</h3><div class="news-title-arr-wpr"><img src="img/68d52daf438c1a007682df56_industry-sldr-bx-arr.svg" loading="lazy" width="16" height="16" alt="arrow" class="news-title-arr"/></div></div><p class="news-card-para">If you’re missing out on jobs during the autumn rush, AI job quote sending can help you win more work simply by being first to respond.</p></div><a href="/news/secure-more-autumn-landscaping-work-by-sending-quotes-first" class="hm-blg-link">Text Link</a></div></div></div><div role="navigation" aria-label="List" class="w-pagination-wrapper hm-blg-pagination"><a href="?a8795084_page=2" aria-label="Next Page" class="w-pagination-next"><div class="w-inline-block">Next</div><svg class="w-pagination-next-icon" height="12px" width="12px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" transform="translate(0, 1)"><path fill="none" stroke="currentColor" fill-rule="evenodd" d="M4 2l4 4-4 4"></path></svg></a><link rel="prerender" href="?a8795084_page=2"/></div></div></div></div></div></div></div></div><div class="faq-sec"><div class="container"><div class="faq-outer"><div class="row faq-row"><div class="faq-lft-clm"><div class="faq-lft-wpr"><h2 class="h2-title faq">Frequently asked questions</h2><p class="paragraph-2">Find quick answers to common questions about how Sophiie AI works</p></div></div><div class="faq-rgt-clm"><div class="faq-rgt-wpr"><div class="w-dyn-list"><div role="list" class="w-dyn-items"><div role="listitem" class="w-dyn-item"><div class="faq-accordian-head"><h3 class="faq-title">How does Sophiie handle incoming calls?</h3><div class="faq-arr-wpr"><img src="img/68d62a4d9688cbf79ac04222_faq-plus.svg" loading="lazy" width="22" height="22" alt="plus icon" class="faq-arr-plus"/><img src="img/68d62a4d68c15c57749c7dc8_faq-minus.svg" loading="lazy" width="22" height="22" alt="minus icon" class="faq-arr-minus"/></div></div><div class="faq-accordian-body"><div class="faq-accordian-rich w-richtext"><p>Sophiie can either ring your phone first and answer only if you miss the call, or pick up instantly, depending on what works best for your business. This ensures every caller receives a prompt, professional response, whether you&#x27;re available or not.</p></div></div></div><div role="listitem" class="w-dyn-item"><div class="faq-accordian-head"><h3 class="faq-title">Does Sophiie work after hours and on weekends?</h3><div class="faq-arr-wpr"><img src="img/68d62a4d9688cbf79ac04222_faq-plus.svg" loading="lazy" width="22" height="22" alt="plus icon" class="faq-arr-plus"/><img src="img/68d62a4d68c15c57749c7dc8_faq-minus.svg" loading="lazy" width="22" height="22" alt="minus icon" class="faq-arr-minus"/></div></div><div class="faq-accordian-body"><div class="faq-accordian-rich w-richtext"><p>Absolutely! Sophiie is available 24/7, so your business stays open even when you&#x27;re off the clock. She never takes a sick day, never goes on holiday, and always answers calls: day or night, rain, hail, or shine!</p></div></div></div><div role="listitem" class="w-dyn-item"><div class="faq-accordian-head"><h3 class="faq-title">What happens if Sophiie can&#x27;t answer a customer&#x27;s question?</h3><div class="faq-arr-wpr"><img src="img/68d62a4d9688cbf79ac04222_faq-plus.svg" loading="lazy" width="22" height="22" alt="plus icon" class="faq-arr-plus"/><img src="img/68d62a4d68c15c57749c7dc8_faq-minus.svg" loading="lazy" width="22" height="22" alt="minus icon" class="faq-arr-minus"/></div></div><div class="faq-accordian-body"><div class="faq-accordian-rich w-richtext"><p>If Sophiie doesn&#x27;t have an answer, she records the enquiry and sends it to you for review. You can then add the response to her knowledge base, so next time a customer asks the same question, Sophiie will know exactly how to answer.</p></div></div></div><div role="listitem" class="w-dyn-item"><div class="faq-accordian-head"><h3 class="faq-title">How does Sophiie know what to say to my customers?</h3><div class="faq-arr-wpr"><img src="img/68d62a4d9688cbf79ac04222_faq-plus.svg" loading="lazy" width="22" height="22" alt="plus icon" class="faq-arr-plus"/><img src="img/68d62a4d68c15c57749c7dc8_faq-minus.svg" loading="lazy" width="22" height="22" alt="minus icon" class="faq-arr-minus"/></div></div><div class="faq-accordian-body"><div class="faq-accordian-rich w-richtext"><p>Sophiie is trained with a knowledge base (effectively her brain) and follows pre-set responses based on your business needs. You can customise her answers anytime to ensure she provides accurate information. Once trained, she never forgets and delivers the correct response every time.</p></div></div></div><div role="listitem" class="w-dyn-item"><div class="faq-accordian-head"><h3 class="faq-title">Can Sophiie handle different types of businesses?</h3><div class="faq-arr-wpr"><img src="img/68d62a4d9688cbf79ac04222_faq-plus.svg" loading="lazy" width="22" height="22" alt="plus icon" class="faq-arr-plus"/><img src="img/68d62a4d68c15c57749c7dc8_faq-minus.svg" loading="lazy" width="22" height="22" alt="minus icon" class="faq-arr-minus"/></div></div><div class="faq-accordian-body"><div class="faq-accordian-rich w-richtext"><p>Yes! Sophiie is designed for any service-based industry, including trades, medical, legal, finance, automotive, health &amp; wellness, and more. She adapts to your business needs with custom responses tailored to your services.</p></div></div></div><div role="listitem" class="w-dyn-item"><div class="faq-accordian-head"><h3 class="faq-title">Can Sophiie handle multiple calls at once?</h3><div class="faq-arr-wpr"><img src="img/68d62a4d9688cbf79ac04222_faq-plus.svg" loading="lazy" width="22" height="22" alt="plus icon" class="faq-arr-plus"/><img src="img/68d62a4d68c15c57749c7dc8_faq-minus.svg" loading="lazy" width="22" height="22" alt="minus icon" class="faq-arr-minus"/></div></div><div class="faq-accordian-body"><div class="faq-accordian-rich w-richtext"><p>Yes! Sophiie can handle up to 10,000 calls simultaneously, ensuring no customer is ever left waiting. Whether it&#x27;s one call or a thousand, Sophiie answers instantly, so your business never misses an opportunity.</p></div></div></div></div></div></div></div></div></div></div></div><div class="ready-to-sec"><div class="container"><div class="ready-to-outer"><div class="ready-to-bg"><img src="img/68d6342b16ae75d4c5b989b1_ready-trans-bg.webp" loading="lazy" width="1360" height="392" alt="ready background image" class="ready-to-bg-img"/></div><div class="row ready-to-row"><div class="ready-to-lft-clm"><div class="ready-to-lft-wpr"><h2 class="h2-title ready-to-lft-title">Ready to Transform Your Business with Sophiie?</h2><p class="ready-to-lft-para">Let Sophiie handle your calls and schedules with professionalism and care. Focus on your patients while Sophiie takes care of the admin.</p><div class="ready-to-btn-wpr"><a href="/free-demo-alt" class="cmn-btn ready-to w-inline-block"><div class="cmn-btn-txt">Get Started Today</div></a></div></div></div><div class="ready-to-rgt-clm last"><div class="ready-to-rgt-img-wpr"><img src="img/68d6357e74fb14ff18fa8ed8_readyto-img.webp" loading="lazy" width="566" height="553" alt="ready to image" class="ready-to-rgt-img"/></div></div></div></div></div></div><footer class="main-footer"><div class="container"><div class="footer-uper"><div class="ftr-row"><div class="ftr-clm first"><div class="ftr-card"><a href="/" aria-current="page" class="ftr-brand w-inline-block w--current"><img src="img/68d63a2bdf46342615616010_footer-logo.svg" loading="lazy" alt="" class="ftr-brand-img"/></a><p class="ftr-para">Your AI Assistant, Always Ready</p><div class="ftr-social-list-wpr"><ul role="list" class="ftr-social-list"><li class="ftr-social-list-item"><a href="https://x.com/sophiieAI" target="_blank" class="ftr-social-link w-inline-block"><img src="img/68d63a2a10b6fac5fe5547ce_twitter.svg" loading="lazy" alt="" class="ftr-social-icon"/></a></li><li class="ftr-social-list-item"><a href="https://linkedin.com/company/sophiie-ai" target="_blank" class="ftr-social-link w-inline-block"><img src="img/68d63a2ae99c2cf4c59905a7_in.svg" loading="lazy" alt="" class="ftr-social-icon"/></a></li><li class="ftr-social-list-item"><a href="https://www.facebook.com/profile.php?id=61561630720828" target="_blank" class="ftr-social-link w-inline-block"><img src="img/68d63a2adbe42077eea5ff79_facebook.svg" loading="lazy" alt="" class="ftr-social-icon"/></a></li><li class="ftr-social-list-item"><a href="https://www.instagram.com/sophiie.aii/" target="_blank" class="ftr-social-link w-inline-block"><img src="img/68d63a2ace4e366b87e67e64_instra.svg" loading="lazy" alt="" class="ftr-social-icon"/></a></li></ul></div></div></div><div class="ftr-clm second"><div class="ftr-card"><div class="ftr-title">Features</div><div class="w-dyn-list"><div role="list" class="ftr-nav-link-list w-dyn-items"><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/services/ai-phone-answering" class="ftr-nav-link">AI Phone Answering </a></div><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/services/ai-email-responder" class="ftr-nav-link">AI Email Responder </a></div><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/services/ai-text-messaging" class="ftr-nav-link">AI Text Messaging </a></div><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/services/ai-chatbot" class="ftr-nav-link">AI Chat Bot </a></div><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/services/customer-crm" class="ftr-nav-link">Customer CRM </a></div><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/services/jobs-manager" class="ftr-nav-link">Job Manager </a></div><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/services/smart-scheduling" class="ftr-nav-link">Smart Scheduling </a></div><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/services/train-sophiie" class="ftr-nav-link">Train Sophiie </a></div><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/services/invoicing" class="ftr-nav-link">Invoicing </a></div><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/services/quoting" class="ftr-nav-link">Quoting </a></div></div></div></div></div><div class="ftr-clm third"><div class="ftr-card"><div class="ftr-title">Industries</div><div class="w-dyn-list"><div role="list" class="ftr-nav-link-list w-dyn-items"><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/trade/electricians" class="ftr-nav-link">Electricians</a></div><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/trade/plumber" class="ftr-nav-link">Plumbers</a></div><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/trade/air-conditioning-hvac" class="ftr-nav-link">HVAC</a></div></div></div></div><div class="ftr-card agt"><div class="ftr-title last-child">Company</div><ul role="list" class="ftr-nav-link-list"><li class="ftr-nav-link-item"><a href="/about-us" class="ftr-nav-link">About</a></li><li class="ftr-nav-link-item"><a href="/news" class="ftr-nav-link">News</a></li><li class="ftr-nav-link-item"><a href="/brand-kit" class="ftr-nav-link">Brand Kit</a></li><li class="ftr-nav-link-item"><a href="https://status.sophiie.ai/?_gl=1*5kfhv9*_gcl_aw*R0NMLjE3NjA2NzU4NTEuQ2p3S0NBandyOExIQmhCS0Vpd0F5NDd1VWd4emhLQUY5R0FOTThteHliWTE1NUJDTXdVSEZjOXNWbDQxdE8xd1hKT3BfQS1BUnRyWUlCb0NtaW9RQXZEX0J3RQ..*_gcl_au*MTIxODM1MDk1MS4xNzU2Njg1OTc1*_ga*MTg2MTgyOTQ2My4xNzU2Njg1OTc2*_ga_M1NVRNPLDF*czE3NjExNzg5NjkkbzExNiRnMSR0MTc2MTE4MjY4NCRqNjAkbDAkaDA." target="_blank" class="ftr-nav-link">Status Page</a></li><li class="ftr-nav-link-item"><a href="https://app.sophiie.ai/inbox" target="_blank" class="ftr-nav-link">Log In</a></li></ul></div></div><div class="footer-hide-col"></div><div class="ftr-clm four"><div class="ftr-card"><div class="ftr-title">Solutions</div><div class="w-dyn-list"><div role="list" class="ftr-nav-link-list w-dyn-items"><div role="listitem" class="ftr-nav-link-item ftr-solution w-dyn-item"><a href="/solutions/ai-receptionist" class="ftr-nav-link">AI Receptionist</a></div><div role="listitem" class="ftr-nav-link-item ftr-solution w-dyn-item"><a href="/solutions/customer-service-and-support" class="ftr-nav-link">Customer Service &amp; Support</a></div><div role="listitem" class="ftr-nav-link-item ftr-solution w-dyn-item"><a href="/solutions/frequently-asked-questions" class="ftr-nav-link">Handling FAQs </a></div><div role="listitem" class="ftr-nav-link-item ftr-solution w-dyn-item"><a href="/solutions/survey-and-insights" class="ftr-nav-link">Survey &amp; Insights </a></div><div role="listitem" class="ftr-nav-link-item ftr-solution w-dyn-item"><a href="/solutions/troubleshooting" class="ftr-nav-link">Troubleshooting </a></div></div></div></div></div><div class="ftr-clm"><div class="ftr-card"><div class="ftr-title">Locations</div><div class="loc-ftr-flag"><a href="/location/au" class="loc-ftr-flag-link w-inline-block"><img src="img/6925c72daea6c5162ceb93ed_AU%20(1).svg" loading="lazy" alt="" class="loc-ftr-flag-img"/><div class="loc-ftr-flag-name">Australia</div></a><a href="/location/nz" class="loc-ftr-flag-link w-inline-block"><img src="img/6925c75489e252c42c2a6285_NZ.svg" loading="lazy" alt="" class="loc-ftr-flag-img"/><div class="loc-ftr-flag-name">New Zealand</div></a><a href="/location/uk" class="loc-ftr-flag-link w-inline-block"><img src="img/6925c638bb011982d46609c4_GB%20(1).svg" loading="lazy" alt="" class="loc-ftr-flag-img"/><div class="loc-ftr-flag-name">United Kingdom</div></a><a href="/location/us" class="loc-ftr-flag-link w-inline-block"><img src="img/6925c769b5d8755689aad0fe_US%20(1).svg" loading="lazy" alt="" class="loc-ftr-flag-img"/><div class="loc-ftr-flag-name">United States</div></a></div></div></div></div></div><div class="footer-lower"><div class="ftr-lwr-flex"><div class="ftr-lwr-lft"><div class="ftr-copy-txt">© <span class="ftr-year">2026</span> Sophiie AI. All rights reserved.</div></div><div class="ftr-lwr-rgt"><ul role="list" class="ln-ftr-privacy-list-outer"><li class="ftr-privacy-item"><a href="/terms-of-service" class="ftr-privacy-link">Terms of Service</a></li><li class="ftr-privacy-item"><a href="/privacy-policy" class="ftr-privacy-link">Privacy Policy</a></li><li class="ftr-privacy-item last"><a href="/acceptable-use-policy" class="ftr-privacy-link">Acceptable Use Policy</a></li></ul></div></div></div></div><div class="success-popup"><div class="success-popup-inr"><div class="success-popup-upr"><img src="img/68ecf3711a0a43eaeb7f40e9_featured-ph-icon.svg" loading="lazy" alt="" class="success-popup-ph"/><div class="success-popup-title">Sophiie is on the way!</div><p class="success-popup-para">Sophiie is calling you right now, pick up to start the conversation!</p></div><a href="#" class="close-popup w-inline-block"><div>Close</div></a></div></div></footer><script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=68d290d293affc6bb3574aeb" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script><script src="img/webflow.schunk.572944b7474b15a5.js" type="text/javascript" integrity="sha384-/7xuEfUdgNxIwoRFxsRd1Gg9VtlFpORPoZ0SMjlazMjt/4J0BKGPrSMsy7227g0T" crossorigin="anonymous"></script><script src="img/webflow.schunk.2031f221ba763df7.js" type="text/javascript" integrity="sha384-avb6+zlkElEzPBK2ccYCsM+p4d+VVRNOk+1+L/TYu+m6+Qo6riLRRx0B0y0Q6Vdj" crossorigin="anonymous"></script><script src="img/webflow.94b339a6.f04e5a1a38e1c33c.js" type="text/javascript" integrity="sha384-S+EVpFp7Jq8biPp6Uod4BmUOGfSbioHjQ+ul1flORQ4hKzYQ4KWckMa6JN0PXd9y" crossorigin="anonymous"></script><script src="js/slick.min.js" defer></script>
+</audio></div></div></div></div><div class="hm-industry-after"></div></div></div></div><div class="seamless-sec"><div class="container"><div class="sec-head seamless-hd"><div class="seamless-hd-lft"><h2 class="h2-title">Seamless Communication &amp; Smart Workflow Automation for Businesses</h2></div><div class="seamless-hd-rgt"><div class="seamless-hd-rgt-inr"><p class="seamless-hd-rgt-p">Streamline communication, automate tasks, and stay organised with Sophiie. ensuring efficiency, professionalism, and seamless workflow management.</p><ul role="list" class="seamless-hd-rgt-btn-lst"><li class="seamless-hd-rgt-btn-item"><a href="/free-demo-alt" class="cmn-btn seamless-hd-btn w-inline-block"><div class="cmn-btn-txt">Learn More</div><div class="cmn-btn-after"></div></a></li><li class="seamless-hd-rgt-btn-item last"><a href="#" class="cmn-btn seamless-hd-btn border w-inline-block"><div class="cmn-btn-txt">Learn more</div><div class="cmn-btn-after"></div></a></li></ul></div></div></div><div class="seamless-outer"><div class="row seamless-row"><div class="seamless-clm"><div class="seamless-bx"><div class="seamless-bg-wpr"><img src="img/68d5242342226ba58df2e00e_seamless-bg1.webp" loading="lazy" width="713" height="360" alt="seamless image" class="seamless-bg"/></div><div class="seamless-bx-txt"><div class="seamless-bx-txt-inr one"><h3 class="h3-title seamless-bx-title">Never Miss a Call</h3><p class="seamless-bx-para">Sophiie ensures every patient’s enquiry is handled, even during peak hours.</p></div></div></div></div><div class="seamless-clm even"><div class="seamless-bx"><div class="seamless-bg-wpr"><img src="img/68d52423165946e69a737c0b_seamless-bg2.avif" loading="lazy" width="503" height="360" alt="seamless image" class="seamless-bg"/></div><div class="seamless-bx-txt"><div class="seamless-bx-txt-inr two"><h3 class="h3-title seamless-bx-title">Save Time</h3><p class="seamless-bx-para">Automate routine tasks like appointment scheduling and FAQs, freeing your staff to focus on care.</p></div></div></div></div><div class="seamless-clm even"><div class="seamless-bx"><div class="seamless-bg-wpr"><img src="img/68d52423220ab45dd9cf8cb6_seamless-bg3.webp" loading="lazy" width="504" height="360" alt="seamless image" class="seamless-bg"/></div><div class="seamless-bx-txt"><div class="seamless-bx-txt-inr three"><h3 class="h3-title seamless-bx-title">Enhance Professionalism</h3><p class="seamless-bx-para">Provide a consistent, high-quality experience for every patient interaction.</p></div></div></div></div><div class="seamless-clm"><div class="seamless-bx"><div class="seamless-bg-wpr"><img src="img/68d524230d0bcd5172f426fc_seamless-bg4.webp" loading="lazy" width="712" height="360" alt="seamless image" class="seamless-bg"/></div><div class="seamless-bx-txt"><div class="seamless-bx-txt-inr four"><h3 class="h3-title seamless-bx-title">Stay Organised</h3><p class="seamless-bx-para">Centralise patient details, call summaries, and schedules in one easy-to-use system.</p></div></div></div></div></div></div></div></div><div class="hm-industry-sec"><div class="container"><div class="sec-head industry-hd"><div class="industry-hd-lft"><h2 class="h2-title">Tailored AI-Powered Solutions for Every Service Industry</h2></div><div class="industry-hd-rgt"><div class="listen-sldr-btn-wpr hm-industry"><div class="listen-sldr-btn indus-prev"><img src="img/68d51ce0354fc6199413e3e4_sldr-arr-lft.svg" loading="lazy" width="16" height="16" alt="arrow" class="listen-sldr-btn-arr"/></div><div class="listen-sldr-btn nxt indus-nxt"><img src="img/68d51ce0cb4cfb15c58ffbc9_sldr-arr-rgt.svg" loading="lazy" width="16" height="16" alt="arrow" class="listen-sldr-btn-arr"/></div></div></div></div><div class="why-indus-lv-outer"><div class="w-dyn-list"><div role="list" class="why-indus-chs-sldr hm-industry-sldr w-dyn-items"><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/6924501205a9a3c71accb77a_electri-img.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI Tools for Electricians</h3></div><p class="hm-industry-sldr-para full">AI solutions that help electricians respond instantly to urgent fault calls, automate scheduling, and capture more high-value jobs.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/electricians" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/69254715b77c21d1739f3e5e_image%20(82).jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI for Plumbers</h3></div><p class="hm-industry-sldr-para full">AI for plumbers that captures emergency calls instantly, automates job scheduling, and helps you secure more high-value plumbing work.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/plumber" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/692466d89b4cc953fd32bdc3_air-conditionar-card.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI for HVAC Business​</h3></div><p class="hm-industry-sldr-para full">AI tools that help HVAC and air-conditioning technicians answer calls instantly, manage bookings, and respond faster to urgent cooling and heating jobs.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/air-conditioning-hvac" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/69258289d9b6ad65ad8cca95_image%20-%202025-11-25T154843.501.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI Tools for Landscaping​</h3></div><p class="hm-industry-sldr-para full">AI solutions that help landscapers secure more bookings, manage scheduling, and respond faster to client inquiries year-round.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/landscaping" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/692562bad17a7cc08013b320_image%20-%202025-11-25T133258.910.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI Tools &amp; Solutions for Carpenters</h3></div><p class="hm-industry-sldr-para full">AI solutions designed to help carpenters automate calls, manage bookings, and stay organised while taking on more high-value jobs.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/carpenters" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/6925676781684d98b04b9155_image%20-%202025-11-25T135256.583.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI for Cleaning Business</h3></div><p class="hm-industry-sldr-para full">AI tools that help cleaning businesses secure more bookings, automate inquiries, and stay organised with faster job scheduling.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/cleaners" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/6925773f4abf5eccfa8847d9_image%20-%202025-11-25T150034.599.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI Tools for Fire Service Ops</h3></div><p class="hm-industry-sldr-para full">AI tools that support fire service contractors with instant call answering, job scheduling, and improved compliance workflows.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/fire-services" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/69257a3d7078bc023ebebbab_image%20-%202025-11-25T151316.373.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI Tools for Flooring Specialists</h3></div><p class="hm-industry-sldr-para full">AI that helps flooring specialists manage client inquiries, book jobs faster, and streamline operations from quote to installation.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/flooring" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/69258bd0c7a06d185eb6ad19_image%20-%202025-11-25T162819.191.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI for Painters</h3></div><p class="hm-industry-sldr-para full">AI-powered solutions that help painters manage calls, schedule jobs faster, and stay fully booked with less admin.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/professional-painters" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/69257df26e511284e6f82313_image%20-%202025-11-25T152908.832.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI Receptionist for Handyman Services</h3></div><p class="hm-industry-sldr-para full">AI tools for handymen and property maintenance pros to automate calls, capture more jobs, and simplify day-to-day scheduling.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/handyman-property-maintenance" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/69258504e86301a387ba48f6_image%20-%202025-11-25T155918.380.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI tools for Plasterers</h3></div><p class="hm-industry-sldr-para full">AI tools for plasterers to handle calls, manage bookings, and keep jobs running smoothly without admin delays.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/plastering" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/69258905e5e2a020c6b73d46_image%20-%202025-11-25T161623.803.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI Tools for Pool Cleaners</h3></div><p class="hm-industry-sldr-para full">AI tools that help pool maintenance specialists automate client communication, streamline bookings, and manage recurring jobs with ease.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/pool-maintenance" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/6925744f7078bc023ebc9f07_image%20-%202025-11-25T144758.679.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI Tools for Fencing Contractors</h3></div><p class="hm-industry-sldr-para full">AI-powered tools that help fencing contractors handle inquiries faster, streamline quotes, and keep projects on schedule.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/fencing" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/69256f29d72ae105a9d65797_image%20-%202025-11-25T142602.642.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI Tools for Concrete Specialists</h3></div><p class="hm-industry-sldr-para full">AI for concreters that automates calls, manages schedules, and helps you secure more jobs without the admin overload.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/concreting" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/692571b841fadfa837a80726_image%20-%202025-11-25T143658.887.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI Tools for Roofing Companies</h3></div><p class="hm-industry-sldr-para full">AI tools that help roofing contractors capture urgent calls, book inspections faster, and streamline job management from start to finish.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/roofing" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/69255ae4c797f749c232061f_image%20-%202025-11-25T125933.237.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI for Bricklaying Contractors</h3></div><p class="hm-industry-sldr-para full">Boost your bricklaying business with AI that handles calls, scheduling, quotes, and job management to keep projects moving smoothly.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/bricklaying" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/6925539e8029f84e594d70ad_image%20(91).jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI Tools &amp; Solutions for Arborists</h3></div><p class="hm-industry-sldr-para full">AI tools that help arborists manage bookings, answer calls instantly, and schedule tree work faster for safer, more efficient operations.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/arborist" class="hm-industry-sldr-link w-inline-block"></a></div></div><div role="listitem" class="why-indus-chs-sldr-item hm-industry-sldr-item w-dyn-item"><div class="hm-industry-sldr-card"><div class="hm-industry-sldr-bg-wpr"><img src="img/69255e14f449e04a623a42c4_image%20-%202025-11-25T131242.057.jpg" loading="lazy" alt="" class="hm-industry-sldr-bg"/></div><div class="hm-industry-sldr-txt-bx"><div class="hm-industry-sldr-txt-inr"><div class="hm-industry-sldr-title-wpr"><h3 class="hm-industry-sldr-title">AI for Builders</h3></div><p class="hm-industry-sldr-para full">AI-powered tools that help builders streamline calls, manage job schedules, and stay responsive to clients throughout every project stage.</p><div class="hm-industry-sldr-txt-inr-bg"></div></div></div><a href="/trade/builders-job" class="hm-industry-sldr-link w-inline-block"></a></div></div></div></div><div class="hm-industry-after"></div></div></div></div><div class="testimonial-sec"><div class="container"><div class="testimonial-outer"><div class="row testimonial-row"><div class="testimonial-lft-clm"><div class="testimonial-lft-wpr"><div class="w-dyn-list"><div role="list" class="testimonial-sldr w-dyn-items"><div role="listitem" class="testimonial-sldr-item w-dyn-item"><div class="testimonial-sldr-card"><img src="img/68d5397a17e3ca3571f7f958_five-star.svg" loading="lazy" width="116" height="20" alt="star icon" class="testimonial-star"/><p class="testimonial-sldr-para">I&#x27;ve been using Sophiie AI since January 2025, and I am beyond impressed with its capabilities. The call quality, the intelligence, and the way Sophiie understands and responds are simply top-notch. It has significantly streamlined my workflow, handling calls with precision and professionalism.</p><div class="testimonial-sldr-client-wpr"><div class="testimonial-sldr-client-bx"><img src="img/68f0e493101b0407cf1a716c_68d6857aef3f46c0a87919e7_finance.png" loading="lazy" width="70" height="70" alt="client image" class="testimonial-sldr-client-bx-img"/></div><div class="testimonial-sldr-client-txt"><div class="testimonial-sldr-client-name">Tracey Franco</div><p class="testimonial-sldr-client-deg">Finance Corp</p></div></div></div></div><div role="listitem" class="testimonial-sldr-item w-dyn-item"><div class="testimonial-sldr-card"><img src="img/68d5397a17e3ca3571f7f958_five-star.svg" loading="lazy" width="116" height="20" alt="star icon" class="testimonial-star"/><p class="testimonial-sldr-para">Sophiie has been an absolute game-changer for our pest control business! For the past month, this digital assistant has seamlessly integrated into our call handling process, ensuring we never miss a potential customer. Before Sophiie, we struggled to keep up with incoming calls, especially during peak seasons</p><div class="testimonial-sldr-client-wpr"><div class="testimonial-sldr-client-bx"><img src="img/68f0e4c61cb9944ec2ebcf2e_68d6857abf8c0e239b7d9b28_pest-control.png" loading="lazy" width="70" height="70" alt="client image" class="testimonial-sldr-client-bx-img"/></div><div class="testimonial-sldr-client-txt"><div class="testimonial-sldr-client-name">Moira Scott</div><p class="testimonial-sldr-client-deg">Your Local Termite and Pest Control</p></div></div></div></div><div role="listitem" class="testimonial-sldr-item w-dyn-item"><div class="testimonial-sldr-card"><img src="img/68d5397a17e3ca3571f7f958_five-star.svg" loading="lazy" width="116" height="20" alt="star icon" class="testimonial-star"/><p class="testimonial-sldr-para">Great product, super handy if you&#x27;re a busy small business owner like me, not only are calls answered but the clients name and needs are listed so when you finish your task you can contact the client back with everything they need to progress forward. Cost Effective, no sick days,  no holidays 24/7 answering your calls. Sophiie is a must for any small business!!</p><div class="testimonial-sldr-client-wpr"><div class="testimonial-sldr-client-bx"><img src="img/68f0e4fa8c3d167cb56c715c_68d6857aef3f46c0a8791a11_keast.png" loading="lazy" width="70" height="70" alt="client image" class="testimonial-sldr-client-bx-img"/></div><div class="testimonial-sldr-client-txt"><div class="testimonial-sldr-client-name">Chris Keast</div><p class="testimonial-sldr-client-deg">Keast Blinds</p></div></div></div></div></div></div><div class="testimonial-sldr-arr-outer client-arr"><div class="listen-sldr-btn-wpr"><div class="listen-sldr-btn testimnl-prev"><img src="img/68d51ce0354fc6199413e3e4_sldr-arr-lft.svg" loading="lazy" width="16" height="16" alt="arrow" class="listen-sldr-btn-arr"/></div><div class="listen-sldr-btn nxt testimnl-next"><img src="img/68d51ce0cb4cfb15c58ffbc9_sldr-arr-rgt.svg" loading="lazy" width="16" height="16" alt="arrow" class="listen-sldr-btn-arr"/></div></div></div></div></div><div class="testimonial-rgt-clm"><div class="testimonial-rgt-wpr"><div class="testimonial-img-wpr"><img src="img/68d5397af9266dfacc8d0d70_testimonials-rgt-img.webp" loading="lazy" width="544" height="496" alt="testimonials image" class="testimonial-img"/></div></div></div></div></div></div></div><div class="trust-sec"><img src="img/openai_trust.png" loading="lazy" width="1440" height="624" alt="trust background" class="trust-bg-img"/><div class="container"><div class="trust-inr"><div class="row trust-row"><div class="trust-lft-clm"><div class="trust-lft-txt"><h2 class="h2-title trust-lft-title">Build Trust and Efficiency with Sophiie</h2><p class="trust-lft-para">Sophiie handles all enquiries and eliminates admin tasks like follow-ups and scheduling, keeping your business efficient and stress-free.</p><div class="trust-btn-wpr"><a href="/free-demo-alt" class="cmn-btn get-started w-inline-block"><div class="cmn-btn-txt">Get Started Today</div></a></div></div></div><div class="trust-rgt-clm last"><div class="trust-rgt-wpr"><div class="trust-rgt-img-wpr"><img src="img/openai_trust.png" loading="lazy" width="503" height="561" alt="trust image" class="trust-rgt-img"/></div></div></div></div></div></div></div><div class="news-sec"><div class="container"><div class="news-outer"><div class="row news-row"><div class="news-lft-clm"><div class="news-lft-txt"><div class="news-inner-wrap"><h2 class="h2-title news-lft-title">From the news</h2><p class="news-lft-para">The latest industry news, interviews, technologies, and resources.</p></div><div class="news-btn-wpr"><a href="/news" class="cmn-btn border w-inline-block"><div class="cmn-btn-txt">View all posts</div></a></div></div></div><div class="news-rgt-clm"><div class="news-rgt-inr"><div class="w-dyn-list"><div role="list" class="row news-rgt-row w-dyn-items"><div role="listitem" class="news-clm w-dyn-item"><div class="news-card"><div class="news-img-wpr"><img src="img/69e9cc953105f3a163ea0c87_outdoor%20hvac%20units.jpg" loading="lazy" width="600" height="600" alt="blog image" class="news-img"/></div><div class="news-txt-wpr"><div class="w-dyn-list"><div role="list" class="hm-category-list w-dyn-items"><div role="listitem" class="hm-category-clm w-dyn-item"><div class="category-tag">Smart Business</div></div></div></div><div class="news-title-wpr"><h3 class="h3-title news-bx-title">Keep Autumn Cash Flow Steady with AI HVAC Invoice Reminders</h3><div class="news-title-arr-wpr"><img src="img/68d52daf438c1a007682df56_industry-sldr-bx-arr.svg" loading="lazy" width="16" height="16" alt="arrow" class="news-title-arr"/></div></div><p class="news-card-para">Late autumn is when unpaid summer invoices start catching up—but with AI invoice follow-up, chasing payments no longer has to eat into your day.</p></div><a href="/news/keep-autumn-cash-flow-steady-with-ai-hvac-invoice-reminders" class="hm-blg-link">Text Link</a></div></div><div role="listitem" class="news-clm w-dyn-item"><div class="news-card"><div class="news-img-wpr"><img src="img/69e828569427f8a561200122_pile%20of%20dry%20autumn%20leaves%20with%20leaf%20rake.jpg" loading="lazy" width="600" height="600" alt="blog image" class="news-img"/></div><div class="news-txt-wpr"><div class="w-dyn-list"><div role="list" class="hm-category-list w-dyn-items"><div role="listitem" class="hm-category-clm w-dyn-item"><div class="category-tag">Smart Business</div></div></div></div><div class="news-title-wpr"><h3 class="h3-title news-bx-title">Secure More Autumn Landscaping Work by Sending Quotes First</h3><div class="news-title-arr-wpr"><img src="img/68d52daf438c1a007682df56_industry-sldr-bx-arr.svg" loading="lazy" width="16" height="16" alt="arrow" class="news-title-arr"/></div></div><p class="news-card-para">If you’re missing out on jobs during the autumn rush, AI job quote sending can help you win more work simply by being first to respond.</p></div><a href="/news/secure-more-autumn-landscaping-work-by-sending-quotes-first" class="hm-blg-link">Text Link</a></div></div></div><div role="navigation" aria-label="List" class="w-pagination-wrapper hm-blg-pagination"><a href="?a8795084_page=2" aria-label="Next Page" class="w-pagination-next"><div class="w-inline-block">Next</div><svg class="w-pagination-next-icon" height="12px" width="12px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" transform="translate(0, 1)"><path fill="none" stroke="currentColor" fill-rule="evenodd" d="M4 2l4 4-4 4"></path></svg></a><link rel="prerender" href="?a8795084_page=2"/></div></div></div></div></div></div></div></div><div class="faq-sec"><div class="container"><div class="faq-outer"><div class="row faq-row"><div class="faq-lft-clm"><div class="faq-lft-wpr"><h2 class="h2-title faq">Frequently asked questions</h2><p class="paragraph-2">Find quick answers to common questions about how Sophiie AI works</p></div></div><div class="faq-rgt-clm"><div class="faq-rgt-wpr"><div class="w-dyn-list"><div role="list" class="w-dyn-items"><div role="listitem" class="w-dyn-item"><div class="faq-accordian-head"><h3 class="faq-title">How does Sophiie handle incoming calls?</h3><div class="faq-arr-wpr"><img src="img/68d62a4d9688cbf79ac04222_faq-plus.svg" loading="lazy" width="22" height="22" alt="plus icon" class="faq-arr-plus"/><img src="img/68d62a4d68c15c57749c7dc8_faq-minus.svg" loading="lazy" width="22" height="22" alt="minus icon" class="faq-arr-minus"/></div></div><div class="faq-accordian-body"><div class="faq-accordian-rich w-richtext"><p>Sophiie can either ring your phone first and answer only if you miss the call, or pick up instantly, depending on what works best for your business. This ensures every caller receives a prompt, professional response, whether you&#x27;re available or not.</p></div></div></div><div role="listitem" class="w-dyn-item"><div class="faq-accordian-head"><h3 class="faq-title">Does Sophiie work after hours and on weekends?</h3><div class="faq-arr-wpr"><img src="img/68d62a4d9688cbf79ac04222_faq-plus.svg" loading="lazy" width="22" height="22" alt="plus icon" class="faq-arr-plus"/><img src="img/68d62a4d68c15c57749c7dc8_faq-minus.svg" loading="lazy" width="22" height="22" alt="minus icon" class="faq-arr-minus"/></div></div><div class="faq-accordian-body"><div class="faq-accordian-rich w-richtext"><p>Absolutely! Sophiie is available 24/7, so your business stays open even when you&#x27;re off the clock. She never takes a sick day, never goes on holiday, and always answers calls: day or night, rain, hail, or shine!</p></div></div></div><div role="listitem" class="w-dyn-item"><div class="faq-accordian-head"><h3 class="faq-title">What happens if Sophiie can&#x27;t answer a customer&#x27;s question?</h3><div class="faq-arr-wpr"><img src="img/68d62a4d9688cbf79ac04222_faq-plus.svg" loading="lazy" width="22" height="22" alt="plus icon" class="faq-arr-plus"/><img src="img/68d62a4d68c15c57749c7dc8_faq-minus.svg" loading="lazy" width="22" height="22" alt="minus icon" class="faq-arr-minus"/></div></div><div class="faq-accordian-body"><div class="faq-accordian-rich w-richtext"><p>If Sophiie doesn&#x27;t have an answer, she records the enquiry and sends it to you for review. You can then add the response to her knowledge base, so next time a customer asks the same question, Sophiie will know exactly how to answer.</p></div></div></div><div role="listitem" class="w-dyn-item"><div class="faq-accordian-head"><h3 class="faq-title">How does Sophiie know what to say to my customers?</h3><div class="faq-arr-wpr"><img src="img/68d62a4d9688cbf79ac04222_faq-plus.svg" loading="lazy" width="22" height="22" alt="plus icon" class="faq-arr-plus"/><img src="img/68d62a4d68c15c57749c7dc8_faq-minus.svg" loading="lazy" width="22" height="22" alt="minus icon" class="faq-arr-minus"/></div></div><div class="faq-accordian-body"><div class="faq-accordian-rich w-richtext"><p>Sophiie is trained with a knowledge base (effectively her brain) and follows pre-set responses based on your business needs. You can customise her answers anytime to ensure she provides accurate information. Once trained, she never forgets and delivers the correct response every time.</p></div></div></div><div role="listitem" class="w-dyn-item"><div class="faq-accordian-head"><h3 class="faq-title">Can Sophiie handle different types of businesses?</h3><div class="faq-arr-wpr"><img src="img/68d62a4d9688cbf79ac04222_faq-plus.svg" loading="lazy" width="22" height="22" alt="plus icon" class="faq-arr-plus"/><img src="img/68d62a4d68c15c57749c7dc8_faq-minus.svg" loading="lazy" width="22" height="22" alt="minus icon" class="faq-arr-minus"/></div></div><div class="faq-accordian-body"><div class="faq-accordian-rich w-richtext"><p>Yes! Sophiie is designed for any service-based industry, including trades, medical, legal, finance, automotive, health &amp; wellness, and more. She adapts to your business needs with custom responses tailored to your services.</p></div></div></div><div role="listitem" class="w-dyn-item"><div class="faq-accordian-head"><h3 class="faq-title">Can Sophiie handle multiple calls at once?</h3><div class="faq-arr-wpr"><img src="img/68d62a4d9688cbf79ac04222_faq-plus.svg" loading="lazy" width="22" height="22" alt="plus icon" class="faq-arr-plus"/><img src="img/68d62a4d68c15c57749c7dc8_faq-minus.svg" loading="lazy" width="22" height="22" alt="minus icon" class="faq-arr-minus"/></div></div><div class="faq-accordian-body"><div class="faq-accordian-rich w-richtext"><p>Yes! Sophiie can handle up to 10,000 calls simultaneously, ensuring no customer is ever left waiting. Whether it&#x27;s one call or a thousand, Sophiie answers instantly, so your business never misses an opportunity.</p></div></div></div></div></div></div></div></div></div></div></div><div class="ready-to-sec"><div class="container"><div class="ready-to-outer"><div class="ready-to-bg"><img src="img/68d6342b16ae75d4c5b989b1_ready-trans-bg.webp" loading="lazy" width="1360" height="392" alt="ready background image" class="ready-to-bg-img"/></div><div class="row ready-to-row"><div class="ready-to-lft-clm"><div class="ready-to-lft-wpr"><h2 class="h2-title ready-to-lft-title">Ready to Transform Your Business with Sophiie?</h2><p class="ready-to-lft-para">Let Sophiie handle your calls and schedules with professionalism and care. Focus on your patients while Sophiie takes care of the admin.</p><div class="ready-to-btn-wpr"><a href="/free-demo-alt" class="cmn-btn ready-to w-inline-block"><div class="cmn-btn-txt">Get Started Today</div></a></div></div></div><div class="ready-to-rgt-clm last"><div class="ready-to-rgt-img-wpr"><img src="img/openai_ready.png" loading="lazy" width="566" height="553" alt="ready to image" class="ready-to-rgt-img"/></div></div></div></div></div></div><footer class="main-footer"><div class="container"><div class="footer-uper"><div class="ftr-row"><div class="ftr-clm first"><div class="ftr-card"><a href="/" aria-current="page" class="ftr-brand w-inline-block w--current"><img src="img/68d63a2bdf46342615616010_footer-logo.svg" loading="lazy" alt="" class="ftr-brand-img"/></a><p class="ftr-para">Your AI Assistant, Always Ready</p><div class="ftr-social-list-wpr"><ul role="list" class="ftr-social-list"><li class="ftr-social-list-item"><a href="https://x.com/sophiieAI" target="_blank" class="ftr-social-link w-inline-block"><img src="img/68d63a2a10b6fac5fe5547ce_twitter.svg" loading="lazy" alt="" class="ftr-social-icon"/></a></li><li class="ftr-social-list-item"><a href="https://linkedin.com/company/sophiie-ai" target="_blank" class="ftr-social-link w-inline-block"><img src="img/68d63a2ae99c2cf4c59905a7_in.svg" loading="lazy" alt="" class="ftr-social-icon"/></a></li><li class="ftr-social-list-item"><a href="https://www.facebook.com/profile.php?id=61561630720828" target="_blank" class="ftr-social-link w-inline-block"><img src="img/68d63a2adbe42077eea5ff79_facebook.svg" loading="lazy" alt="" class="ftr-social-icon"/></a></li><li class="ftr-social-list-item"><a href="https://www.instagram.com/sophiie.aii/" target="_blank" class="ftr-social-link w-inline-block"><img src="img/68d63a2ace4e366b87e67e64_instra.svg" loading="lazy" alt="" class="ftr-social-icon"/></a></li></ul></div></div></div><div class="ftr-clm second"><div class="ftr-card"><div class="ftr-title">Features</div><div class="w-dyn-list"><div role="list" class="ftr-nav-link-list w-dyn-items"><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/services/ai-phone-answering" class="ftr-nav-link">AI Phone Answering </a></div><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/services/ai-email-responder" class="ftr-nav-link">AI Email Responder </a></div><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/services/ai-text-messaging" class="ftr-nav-link">AI Text Messaging </a></div><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/services/ai-chatbot" class="ftr-nav-link">AI Chat Bot </a></div><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/services/customer-crm" class="ftr-nav-link">Customer CRM </a></div><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/services/jobs-manager" class="ftr-nav-link">Job Manager </a></div><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/services/smart-scheduling" class="ftr-nav-link">Smart Scheduling </a></div><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/services/train-sophiie" class="ftr-nav-link">Train Sophiie </a></div><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/services/invoicing" class="ftr-nav-link">Invoicing </a></div><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/services/quoting" class="ftr-nav-link">Quoting </a></div></div></div></div></div><div class="ftr-clm third"><div class="ftr-card"><div class="ftr-title">Industries</div><div class="w-dyn-list"><div role="list" class="ftr-nav-link-list w-dyn-items"><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/trade/electricians" class="ftr-nav-link">Electricians</a></div><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/trade/plumber" class="ftr-nav-link">Plumbers</a></div><div role="listitem" class="ftr-nav-link-item w-dyn-item"><a href="/trade/air-conditioning-hvac" class="ftr-nav-link">HVAC</a></div></div></div></div><div class="ftr-card agt"><div class="ftr-title last-child">Company</div><ul role="list" class="ftr-nav-link-list"><li class="ftr-nav-link-item"><a href="/about-us" class="ftr-nav-link">About</a></li><li class="ftr-nav-link-item"><a href="/news" class="ftr-nav-link">News</a></li><li class="ftr-nav-link-item"><a href="/brand-kit" class="ftr-nav-link">Brand Kit</a></li><li class="ftr-nav-link-item"><a href="https://status.sophiie.ai/?_gl=1*5kfhv9*_gcl_aw*R0NMLjE3NjA2NzU4NTEuQ2p3S0NBandyOExIQmhCS0Vpd0F5NDd1VWd4emhLQUY5R0FOTThteHliWTE1NUJDTXdVSEZjOXNWbDQxdE8xd1hKT3BfQS1BUnRyWUlCb0NtaW9RQXZEX0J3RQ..*_gcl_au*MTIxODM1MDk1MS4xNzU2Njg1OTc1*_ga*MTg2MTgyOTQ2My4xNzU2Njg1OTc2*_ga_M1NVRNPLDF*czE3NjExNzg5NjkkbzExNiRnMSR0MTc2MTE4MjY4NCRqNjAkbDAkaDA." target="_blank" class="ftr-nav-link">Status Page</a></li><li class="ftr-nav-link-item"><a href="https://app.sophiie.ai/inbox" target="_blank" class="ftr-nav-link">Log In</a></li></ul></div></div><div class="footer-hide-col"></div><div class="ftr-clm four"><div class="ftr-card"><div class="ftr-title">Solutions</div><div class="w-dyn-list"><div role="list" class="ftr-nav-link-list w-dyn-items"><div role="listitem" class="ftr-nav-link-item ftr-solution w-dyn-item"><a href="/solutions/ai-receptionist" class="ftr-nav-link">AI Receptionist</a></div><div role="listitem" class="ftr-nav-link-item ftr-solution w-dyn-item"><a href="/solutions/customer-service-and-support" class="ftr-nav-link">Customer Service &amp; Support</a></div><div role="listitem" class="ftr-nav-link-item ftr-solution w-dyn-item"><a href="/solutions/frequently-asked-questions" class="ftr-nav-link">Handling FAQs </a></div><div role="listitem" class="ftr-nav-link-item ftr-solution w-dyn-item"><a href="/solutions/survey-and-insights" class="ftr-nav-link">Survey &amp; Insights </a></div><div role="listitem" class="ftr-nav-link-item ftr-solution w-dyn-item"><a href="/solutions/troubleshooting" class="ftr-nav-link">Troubleshooting </a></div></div></div></div></div><div class="ftr-clm"><div class="ftr-card"><div class="ftr-title">Locations</div><div class="loc-ftr-flag"><a href="/location/au" class="loc-ftr-flag-link w-inline-block"><img src="img/6925c72daea6c5162ceb93ed_AU%20(1).svg" loading="lazy" alt="" class="loc-ftr-flag-img"/><div class="loc-ftr-flag-name">Australia</div></a><a href="/location/nz" class="loc-ftr-flag-link w-inline-block"><img src="img/6925c75489e252c42c2a6285_NZ.svg" loading="lazy" alt="" class="loc-ftr-flag-img"/><div class="loc-ftr-flag-name">New Zealand</div></a><a href="/location/uk" class="loc-ftr-flag-link w-inline-block"><img src="img/6925c638bb011982d46609c4_GB%20(1).svg" loading="lazy" alt="" class="loc-ftr-flag-img"/><div class="loc-ftr-flag-name">United Kingdom</div></a><a href="/location/us" class="loc-ftr-flag-link w-inline-block"><img src="img/6925c769b5d8755689aad0fe_US%20(1).svg" loading="lazy" alt="" class="loc-ftr-flag-img"/><div class="loc-ftr-flag-name">United States</div></a></div></div></div></div></div><div class="footer-lower"><div class="ftr-lwr-flex"><div class="ftr-lwr-lft"><div class="ftr-copy-txt">© <span class="ftr-year">2026</span> Sophiie AI. All rights reserved.</div></div><div class="ftr-lwr-rgt"><ul role="list" class="ln-ftr-privacy-list-outer"><li class="ftr-privacy-item"><a href="/terms-of-service" class="ftr-privacy-link">Terms of Service</a></li><li class="ftr-privacy-item"><a href="/privacy-policy" class="ftr-privacy-link">Privacy Policy</a></li><li class="ftr-privacy-item last"><a href="/acceptable-use-policy" class="ftr-privacy-link">Acceptable Use Policy</a></li></ul></div></div></div></div><div class="success-popup"><div class="success-popup-inr"><div class="success-popup-upr"><img src="img/68ecf3711a0a43eaeb7f40e9_featured-ph-icon.svg" loading="lazy" alt="" class="success-popup-ph"/><div class="success-popup-title">Sophiie is on the way!</div><p class="success-popup-para">Sophiie is calling you right now, pick up to start the conversation!</p></div><a href="#" class="close-popup w-inline-block"><div>Close</div></a></div></div></footer><script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=68d290d293affc6bb3574aeb" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script><script src="img/webflow.schunk.572944b7474b15a5.js" type="text/javascript" integrity="sha384-/7xuEfUdgNxIwoRFxsRd1Gg9VtlFpORPoZ0SMjlazMjt/4J0BKGPrSMsy7227g0T" crossorigin="anonymous"></script><script src="img/webflow.schunk.2031f221ba763df7.js" type="text/javascript" integrity="sha384-avb6+zlkElEzPBK2ccYCsM+p4d+VVRNOk+1+L/TYu+m6+Qo6riLRRx0B0y0Q6Vdj" crossorigin="anonymous"></script><script src="img/webflow.94b339a6.f04e5a1a38e1c33c.js" type="text/javascript" integrity="sha384-S+EVpFp7Jq8biPp6Uod4BmUOGfSbioHjQ+ul1flORQ4hKzYQ4KWckMa6JN0PXd9y" crossorigin="anonymous"></script><script src="js/slick.min.js" defer></script>
 <script src="https://unpkg.com/counterup2@2.0.2/dist/index.js" defer>	</script>
 <script src="js/lottie.min.js" defer></script>
 
